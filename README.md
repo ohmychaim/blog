@@ -1,6 +1,6 @@
 # 拾星
 
-一个用于整理和查阅 GitHub Stars 的个人收藏站。网站基于 Vue 3、Vite 和 Vuetify，使用同步的真实仓库数据与人工维护的分类、标签和笔记，支持搜索、筛选和查看详情。页面是只读静态站点，不需要登录、数据库或后端；不会导入原型中的演示分类、状态和笔记。
+一个用于整理和查阅 GitHub Stars 与个人 Skills 的站点。网站基于 Vue 3、Vite 和 Vuetify，使用真实仓库数据与人工维护的分类、标签和笔记，支持搜索、筛选和查看详情。“我的 Skills”介绍个人技能的用途、场景、输入输出和调用方式。页面是只读静态站点，不需要登录、数据库或后端。
 
 ## 本地运行
 
@@ -16,9 +16,9 @@ npm run dev
 
 ```sh
 npm run sync:stars     # 同步公开 Stars，默认账户 enjoychaim
-npm run check:content  # 校验快照、分类与个人内容
+npm run check:content  # 校验 Stars 快照、个人内容与技能目录
 npm run typecheck      # TypeScript 类型检查
-npm run test -- tests/content.test.ts tests/sync.test.ts tests/browse.test.ts
+npm run test -- tests/content.test.ts tests/sync.test.ts tests/browse.test.ts tests/skills.test.ts
 npm run build          # 构建到 dist/
 npm run preview        # 本地预览构建结果
 ```
@@ -57,6 +57,16 @@ scenario: 适用场景
 同步只更新快照，不修改分类或个人文件。某仓库不再出现在完整公开 Stars 结果中时，保留其最后一次元数据和笔记并标记为已取消收藏；仓库转为不可见也可能产生此标记。个人使用状态与收藏状态互不影响。
 
 **GitHub Pages 上的笔记是公开内容。** 请勿在仓库或笔记中保存敏感信息、私有资料或令牌；同步凭据只放在本地环境或 GitHub Actions Secrets 中。
+
+## 我的 Skills
+
+通过侧栏“我的 Skills”进入，或直接打开站点 `#skills` 地址。支持按名称、用途、场景、输入输出、示例及补充说明搜索，并组合分类和标签筛选；卡片／列表均可打开详情。与开源收藏切换时保留各自的筛选条件。
+
+- `content/skills.json` 保存来源仓库 `repositoryUrl` 和整理日期 `reviewedAt`（`YYYY-MM-DD`）。
+- `content/skills/<skill-id>.md` 保存每个技能的介绍，文件名与 frontmatter 的 `id` 一致。必填字符串字段为 `id`、`title`、`category`、`summary`、`scenario`、`input`、`output`、`example`、`sourceUrl`；`tags` 和 `requirements` 是字符串数组，正文用于补充能力与使用边界。
+- `sourceUrl` 指向来源仓库中对应的 `skills/<skill-id>/SKILL.md`。新增或更新技能时，阅读源文档并同步维护介绍与整理日期，然后运行内容校验；源实现仍在 skills 仓库维护。
+
+当前五个技能都需要在请求中明确指定名称。详情里的调用示例是可参考的文本，网站不会执行技能或安装命令。来源仓库 `ohmychaim/skills` 为私有仓库，原始文档需要相应访问权限；此站点公开展示整理后的介绍，不分发原始技能包。构建只读取本博客仓库内的内容，无需访问私有仓库或配置额外令牌。
 
 ## 同步与发布
 
