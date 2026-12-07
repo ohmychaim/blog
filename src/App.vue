@@ -17,7 +17,7 @@ const tags = [...new Set(data.projects.flatMap(project => project.tags))].sort((
 const languages = [...new Set(data.projects.map(project => project.language || '未标注'))].sort((a, b) => a.localeCompare(b, 'en'));
 const sourceUrl = `https://github.com/${data.account}?tab=stars`;
 const syncTime = data.lastSuccessfulSyncAt ? new Date(data.lastSuccessfulSyncAt).toLocaleString('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }) : '尚未同步';
-const collectionTitle = computed(() => state.category === 'unfiled' ? '未整理' : data.collections.find(category => category.id === state.category)?.name || '全部收藏');
+const collectionTitle = computed(() => state.category === 'unfiled' ? '未分类' : data.collections.find(category => category.id === state.category)?.name || '全部收藏');
 const skillCategory = shallowRef('');
 const skillCategoryColors: Record<string, string> = {
   '研究与阅读': '#8faab6',

@@ -32,7 +32,8 @@ function skill(content: string, path: string, filename: string, repositoryUrl: s
   const id = string(data.id, path, 'id');
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || filename !== `${id}.md`) fail(path, 'id', 'must be a lowercase identifier matching the filename');
   const title = string(data.title, path, 'title');
-  const category = string(data.category, path, 'category');
+  const category = data.category == null || (typeof data.category === 'string' && !data.category.trim())
+    ? '未分类' : string(data.category, path, 'category');
   const tags = strings(data.tags, path, 'tags');
   const summary = string(data.summary, path, 'summary');
   const scenario = string(data.scenario, path, 'scenario');

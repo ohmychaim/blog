@@ -40,10 +40,18 @@ describe('skill catalog', () => {
     await mkdir(join(root, 'content/skills'));
     expect((await buildSkills(root)).skills).toEqual([]);
   });
+  it.each(['', 'category: null\n', 'category: ""\n', 'category: "  "\n'])('groups skills without a category as uncategorized (%s)', async category => {
+    const root = await setup();
+    await note(root, 'example.md', frontmatter.replace('category: Research\n', category));
+    const { skills: [skill] } = await buildSkills(root);
+    expect(skill.category).toBe('未分类');
+    expect(skill.searchText).toContain('未分类');
+  });
   it.each([
     ['filename', 'Bad.md', frontmatter, /Bad\.md: filename/],
     ['mismatched id', 'other.md', frontmatter, /other\.md: id/],
     ['missing title', 'example.md', frontmatter.replace('title: Example\n', ''), /example\.md: title/],
+    ['invalid category', 'example.md', frontmatter.replace('category: Research', 'category: 42'), /example\.md: category/],
     ['invalid tags', 'example.md', frontmatter.replace('tags: [paper]', 'tags: paper'), /example\.md: tags/],
     ['invalid requirements', 'example.md', frontmatter.replace('requirements: [Access]', 'requirements: [""]'), /example\.md: requirements\[0\]/],
     ['incorrect source', 'example.md', frontmatter.replace('/example/SKILL.md', '/other/SKILL.md'), /example\.md: sourceUrl/],
