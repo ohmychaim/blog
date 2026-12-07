@@ -18,6 +18,17 @@ const languages = [...new Set(data.projects.map(project => project.language || '
 const sourceUrl = `https://github.com/${data.account}?tab=stars`;
 const syncTime = data.lastSuccessfulSyncAt ? new Date(data.lastSuccessfulSyncAt).toLocaleString('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }) : '尚未同步';
 const collectionTitle = computed(() => state.category === 'unfiled' ? '未整理' : data.collections.find(category => category.id === state.category)?.name || '全部收藏');
+const skillCategory = shallowRef('');
+const skillCategoryColors: Record<string, string> = {
+  '研究与阅读': '#8faab6',
+  '表达与呈现': '#c0ad83',
+  '开发与发布': '#91aaa1',
+  '技能开发': '#9aaf8c',
+  '设计与界面': '#b2a0bd',
+};
+const skillCategoryCounts = new Map<string, number>();
+for (const skill of skills.skills) skillCategoryCounts.set(skill.category, (skillCategoryCounts.get(skill.category) ?? 0) + 1);
+const skillCategories = [...skillCategoryCounts].map(([name, count]) => ({ name, count, color: skillCategoryColors[name] ?? '#8b9ec2' }));
 const selected = shallowRef<Project | null>(null);
 const activeModule = shallowRef<'stars' | 'skills'>(window.location.hash === '#skills' ? 'skills' : 'stars');
 const mainElement = shallowRef<HTMLElement | null>(null);
@@ -63,7 +74,7 @@ onBeforeUnmount(() => {
 <template>
   <VApp>
     <a class="skip-link" href="#main" @click.prevent="mainElement?.focus()">跳到主要内容</a>
-    <CollectionNav :collections="data.collections" :active="state.category" :account="data.account" :total="stats.total" :unfiled="stats.unfiled" :counts="stats.categories" :module="activeModule" :skill-count="skills.skills.length" @select="selectCategory" />
+    <CollectionNav :collections="data.collections" :active="state.category" :account="data.account" :total="stats.total" :unfiled="stats.unfiled" :counts="stats.categories" :module="activeModule" :skill-count="skills.skills.length" :skill-categories="skillCategories" :active-skill-category="skillCategory" @select="selectCategory" @select-skill-category="skillCategory = $event" />
     <div class="workspace">
       <header class="topbar"><div class="breadcrumb"><span>我的空间</span><span aria-hidden="true">/</span><span>{{ activeModule === 'skills' ? '我的 Skills' : '开源收藏' }}</span></div><a class="external" :href="activeModule === 'skills' ? skills.repositoryUrl : sourceUrl" target="_blank" rel="noopener noreferrer">{{ activeModule === 'skills' ? 'Skills 仓库（需权限）' : 'GitHub Stars' }} <ShelfIcon name="arrow" /></a></header>
       <main id="main" ref="mainElement" class="main" tabindex="-1">
@@ -77,7 +88,7 @@ onBeforeUnmount(() => {
         <nav v-if="pageCount > 1" class="pagination" aria-label="收藏结果分页"><VPagination :model-value="state.page" :length="pageCount" :total-visible="5" density="comfortable" active-color="primary" aria-label="收藏页码" @update:model-value="changePage" /><p>第 {{ state.page }} / {{ pageCount }} 页 · 每页最多 24 个项目</p></nav>
         <footer class="footer"><span>最近成功同步：<time :datetime="data.lastSuccessfulSyncAt || undefined">{{ syncTime }}</time></span><a :href="sourceUrl" target="_blank" rel="noopener noreferrer">来源：{{ data.account }} 的 Stars <ShelfIcon name="arrow" /></a></footer>
         </div>
-        <SkillLibrary v-show="activeModule === 'skills'" :catalog="skills" :active="activeModule === 'skills'" />
+        <SkillLibrary v-show="activeModule === 'skills'" v-model:category="skillCategory" :categories="skillCategories" :catalog="skills" :active="activeModule === 'skills'" />
       </main>
     </div>
     <ProjectDetail :project="selected" :collections="data.collections" @close="selected = null" @closed="restoreFocus" />

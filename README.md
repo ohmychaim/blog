@@ -60,7 +60,7 @@ scenario: 适用场景
 
 ## 我的 Skills
 
-通过侧栏“我的 Skills”进入，或直接打开站点 `#skills` 地址。支持按名称、用途、场景、输入输出、示例及补充说明搜索，并组合分类和标签筛选；卡片／列表均可打开详情。与开源收藏切换时保留各自的筛选条件。
+通过侧栏“我的 Skills”进入，或直接打开站点 `#skills` 地址。点击“开源收藏”或“我的 Skills”展开各自的分类子项，再次点击当前模块可收起。技能子项提供“全部技能”与带数量的用途分类，并与页面分类筛选同步。支持按名称、用途、场景、输入输出、示例及补充说明搜索，并组合分类和标签筛选；卡片／列表均可打开详情。与开源收藏切换时保留各自的筛选条件。
 
 - `content/skills.json` 保存来源仓库 `repositoryUrl` 和整理日期 `reviewedAt`（`YYYY-MM-DD`）。
 - `content/skills/<skill-id>.md` 保存每个技能的介绍，文件名与 frontmatter 的 `id` 一致。必填字符串字段为 `id`、`title`、`category`、`summary`、`scenario`、`input`、`output`、`example`、`sourceUrl`；`tags` 和 `requirements` 是字符串数组，正文用于补充能力与使用边界。

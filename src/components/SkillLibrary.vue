@@ -3,20 +3,16 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { Skill, SkillCatalog } from '../lib/skills';
 import ShelfIcon from './ShelfIcon.vue';
 
-const props = defineProps<{ catalog: SkillCatalog; active: boolean }>();
+const props = defineProps<{ catalog: SkillCatalog; active: boolean; categories: { name: string; count: number }[] }>();
 const query = ref('');
-const category = ref('');
+const category = defineModel<string>('category', { required: true });
 const tag = ref('');
 const view = ref<'grid' | 'list'>('grid');
 const selected = ref<Skill | null>(null);
 const searchInput = ref<HTMLInputElement | null>(null);
 let trigger: HTMLElement | null = null;
 
-const categories = computed(() => {
-  const counts = new Map<string, number>();
-  for (const skill of props.catalog.skills) counts.set(skill.category, (counts.get(skill.category) ?? 0) + 1);
-  return [...counts].map(([value, count]) => ({ title: `${value} (${count})`, value }));
-});
+const categoryItems = computed(() => props.categories.map(({ name, count }) => ({ title: `${name} (${count})`, value: name })));
 const tags = computed(() => {
   const counts = new Map<string, number>();
   for (const skill of props.catalog.skills) {
@@ -75,11 +71,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown));
       <div class="view-switch" aria-label="显示方式"><VBtn icon size="small" aria-label="卡片视图" :aria-pressed="view === 'grid'" @click="view = 'grid'"><ShelfIcon name="grid" /></VBtn><VBtn icon size="small" aria-label="列表视图" :aria-pressed="view === 'list'" @click="view = 'list'"><ShelfIcon name="list" /></VBtn></div>
     </div>
     <div class="filters">
-      <VSelect id="skill-category-filter" :model-value="category || null" class="filter-control" aria-label="按分类筛选技能" label="分类" placeholder="所有分类" persistent-placeholder :items="categories" :menu-props="{ contentClass: 'filter-menu' }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" color="primary" bg-color="white" rounded="lg" hide-details clearable @update:model-value="category = $event ?? ''" />
+      <VSelect id="skill-category-filter" :model-value="category || null" class="filter-control" aria-label="按分类筛选技能" label="分类" placeholder="所有分类" persistent-placeholder :items="categoryItems" :menu-props="{ contentClass: 'filter-menu' }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" color="primary" bg-color="white" rounded="lg" hide-details clearable @update:model-value="category = $event ?? ''" />
       <VAutocomplete id="skill-tag-filter" :model-value="tag || null" class="filter-control" aria-label="按标签筛选技能" label="标签" placeholder="所有标签" persistent-placeholder :items="tags" :menu-props="{ contentClass: 'filter-menu' }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" color="primary" bg-color="white" rounded="lg" hide-details clearable no-data-text="没有匹配的标签" @update:model-value="tag = $event ?? ''" />
       <button v-if="hasFilters" class="reset" @click="reset">清除全部筛选</button>
     </div>
-    <div class="results-heading"><h2>技能列表 <span aria-live="polite">{{ matches.length }} 项</span></h2></div>
+    <div class="results-heading"><h2>{{ category || '全部技能' }} <span aria-live="polite">{{ matches.length }} 项</span></h2></div>
     <div v-if="!catalog.skills.length" class="empty"><ShelfIcon name="inbox" /><h3>尚未收录技能</h3><p>技能库还没有内容。</p></div>
     <div v-else-if="!matches.length" class="empty"><ShelfIcon name="search" /><h3>没有找到匹配的技能</h3><p>试试其他关键词，或清除筛选后重新浏览。</p><VBtn variant="outlined" color="primary" @click="reset">清除全部筛选</VBtn></div>
     <div v-else class="project-grid skill-grid" :class="{ list: view === 'list' }">
