@@ -24,14 +24,14 @@ function toggleModule(module: 'stars' | 'skills', event: MouseEvent) {
       <a class="nav-button module-toggle" href="#stars" :aria-current="module === 'stars' ? 'page' : undefined" :aria-expanded="expanded === 'stars'" aria-controls="star-categories" @click="toggleModule('stars', $event)"><ShelfIcon name="star" /><span>开源收藏</span><span class="nav-count">{{ total }}</span><ShelfIcon class="module-chevron" name="chevron" /></a>
       <div id="star-categories" v-show="expanded === 'stars'" class="module-children">
     <nav class="nav-group categories" aria-label="主分类">
-      <button v-for="category in collections" :key="category.id" class="nav-button" :data-category="category.id" :aria-pressed="active === category.id" @click="$emit('select', category.id)"><i class="category-dot" :style="{ background: category.color }" /><span>{{ category.name }}</span><span class="nav-count">{{ counts[category.id] ?? 0 }}</span></button>
-      <button v-if="unfiled > 0" class="nav-button" data-category="unfiled" :aria-pressed="active === 'unfiled'" @click="$emit('select', 'unfiled')"><i class="category-dot" /><span>未分类</span><span class="nav-count">{{ unfiled }}</span></button>
+      <button v-for="category in collections" :key="category.id" class="nav-button" :data-category="category.id" :aria-pressed="active === category.id" @click="$emit('select', active === category.id ? '' : category.id)"><i class="category-dot" :style="{ background: category.color }" /><span>{{ category.name }}</span><span class="nav-count">{{ counts[category.id] ?? 0 }}</span></button>
+      <button v-if="unfiled > 0" class="nav-button" data-category="unfiled" :aria-pressed="active === 'unfiled'" @click="$emit('select', active === 'unfiled' ? '' : 'unfiled')"><i class="category-dot" /><span>未分类</span><span class="nav-count">{{ unfiled }}</span></button>
     </nav>
     </div>
       <a class="nav-button module-toggle" href="#skills" :aria-current="module === 'skills' ? 'page' : undefined" :aria-expanded="expanded === 'skills'" aria-controls="skill-categories" @click="toggleModule('skills', $event)"><ShelfIcon name="spark" /><span>我的 Skills</span><span class="nav-count">{{ skillCount }}</span><ShelfIcon class="module-chevron" name="chevron" /></a>
       <div id="skill-categories" v-show="expanded === 'skills'" class="module-children">
       <nav class="nav-group categories" aria-label="技能分类">
-        <button v-for="category in skillCategories" :key="category.name" class="nav-button" :data-skill-category="category.name" :aria-pressed="activeSkillCategory === category.name" @click="$emit('selectSkillCategory', category.name)"><i class="category-dot" :style="{ background: category.color }" /><span>{{ category.name }}</span><span class="nav-count">{{ category.count }}</span></button>
+        <button v-for="category in skillCategories" :key="category.name" class="nav-button" :data-skill-category="category.name" :aria-pressed="activeSkillCategory === category.name" @click="$emit('selectSkillCategory', activeSkillCategory === category.name ? '' : category.name)"><i class="category-dot" :style="{ background: category.color }" /><span>{{ category.name }}</span><span class="nav-count">{{ category.count }}</span></button>
       </nav>
     </div>
     </nav>
