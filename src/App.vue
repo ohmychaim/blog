@@ -2,6 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, shallowRef } from 'vue';
 import data from 'virtual:collection';
 import skills from 'virtual:skills';
+import trends from 'virtual:trends';
+import type { TrendView } from './lib/trends';
 import type { Project } from './lib/model';
 import { collectionStats, useBrowse } from './lib/browse';
 import CollectionNav from './components/CollectionNav.vue';
@@ -10,6 +12,7 @@ import ProjectCard from './components/ProjectCard.vue';
 import ProjectDetail from './components/ProjectDetail.vue';
 import ShelfIcon from './components/ShelfIcon.vue';
 import SkillLibrary from './components/SkillLibrary.vue';
+import OpenSourceTrends from './components/OpenSourceTrends.vue';
 
 const { state, matches, pageItems, pageCount, hasFilters, reset, goToPage } = useBrowse(data.projects);
 const stats = collectionStats(data.projects);
@@ -30,13 +33,22 @@ const skillCategoryCounts = new Map<string, number>();
 for (const skill of skills.skills) skillCategoryCounts.set(skill.category, (skillCategoryCounts.get(skill.category) ?? 0) + 1);
 const skillCategories = [...skillCategoryCounts].map(([name, count]) => ({ name, count, color: skillCategoryColors[name] ?? '#8b9ec2' }));
 const selected = shallowRef<Project | null>(null);
-const activeModule = shallowRef<'stars' | 'skills'>(window.location.hash === '#skills' ? 'skills' : 'stars');
+type Module = 'stars' | 'skills' | 'trends';
+const activeModule = shallowRef<Module>('stars');
+const trendView = shallowRef<TrendView>('growth');
+const collectedRepositories = new Set(data.projects.filter(project => project.starred).map(project => project.fullName.toLowerCase()));
+const moduleMeta = {
+  stars: { name: '开源收藏', url: sourceUrl, source: 'GitHub Stars' },
+  skills: { name: '我的 Skills', url: skills.repositoryUrl, source: 'Skills 仓库（需权限）' },
+  trends: { name: '开源趋势', url: 'https://trendshift.io/monthly', source: 'Trendshift' },
+};
 const mainElement = shallowRef<HTMLElement | null>(null);
 function syncModule() {
-  const next = window.location.hash === '#skills' ? 'skills' : 'stars';
+  const hash = window.location.hash.split('?')[0];
+  const next: Module = hash === '#skills' ? 'skills' : hash === '#trends' ? 'trends' : 'stars';
   if (next !== activeModule.value) selected.value = null;
   activeModule.value = next;
-  document.title = next === 'skills' ? '我的 Skills · 拾星' : '拾星 · Chaim 的开源收藏';
+  document.title = next === 'stars' ? '拾星 · Chaim 的开源收藏' : `${moduleMeta[next].name} · 拾星`;
 }
 function selectCategory(category: string) {
   state.category = category;
@@ -74,9 +86,9 @@ onBeforeUnmount(() => {
 <template>
   <VApp>
     <a class="skip-link" href="#main" @click.prevent="mainElement?.focus()">跳到主要内容</a>
-    <CollectionNav :collections="data.collections" :active="state.category" :account="data.account" :total="stats.total" :unfiled="stats.unfiled" :counts="stats.categories" :module="activeModule" :skill-count="skills.skills.length" :skill-categories="skillCategories" :active-skill-category="skillCategory" @select="selectCategory" @select-skill-category="skillCategory = $event" />
+    <CollectionNav :collections="data.collections" :active="state.category" :account="data.account" :total="stats.total" :unfiled="stats.unfiled" :counts="stats.categories" :module="activeModule" :skill-count="skills.skills.length" :skill-categories="skillCategories" :active-skill-category="skillCategory" :trend-month-count="trends.months.length" :trend-view="trendView" @select="selectCategory" @select-skill-category="skillCategory = $event" @select-trend-view="trendView = $event" />
     <div class="workspace">
-      <header class="topbar"><div class="breadcrumb"><span>我的空间</span><span aria-hidden="true">/</span><span>{{ activeModule === 'skills' ? '我的 Skills' : '开源收藏' }}</span></div><a class="external" :href="activeModule === 'skills' ? skills.repositoryUrl : sourceUrl" target="_blank" rel="noopener noreferrer">{{ activeModule === 'skills' ? 'Skills 仓库（需权限）' : 'GitHub Stars' }} <ShelfIcon name="arrow" /></a></header>
+      <header class="topbar"><div class="breadcrumb"><span>我的空间</span><span aria-hidden="true">/</span><span>{{ moduleMeta[activeModule].name }}</span></div><a class="external" :href="moduleMeta[activeModule].url" target="_blank" rel="noopener noreferrer">{{ moduleMeta[activeModule].source }} <ShelfIcon name="arrow" /></a></header>
       <main id="main" ref="mainElement" class="main" tabindex="-1">
         <div v-show="activeModule === 'stars'">
         <div class="intro"><div><div class="eyebrow mono">COLLECT THOUGHTFULLY. BUILD SOMETHING.</div><h1>收藏，是为了下一次用上。</h1><p>把值得留下的开源项目，整理成自己的工具箱。</p></div><div class="date-note mono">CHAIM'S OPEN-SOURCE SHELF<br>少一点遗忘，多一点发现。</div></div>
@@ -89,6 +101,7 @@ onBeforeUnmount(() => {
         <footer class="footer"><span>最近成功同步：<time :datetime="data.lastSuccessfulSyncAt || undefined">{{ syncTime }}</time></span><a :href="sourceUrl" target="_blank" rel="noopener noreferrer">来源：{{ data.account }} 的 Stars <ShelfIcon name="arrow" /></a></footer>
         </div>
         <SkillLibrary v-show="activeModule === 'skills'" v-model:category="skillCategory" :categories="skillCategories" :catalog="skills" :active="activeModule === 'skills'" />
+        <OpenSourceTrends v-show="activeModule === 'trends'" v-model:view="trendView" :catalog="trends" :active="activeModule === 'trends'" :collected="collectedRepositories" />
       </main>
     </div>
     <ProjectDetail :project="selected" :collections="data.collections" @close="selected = null" @closed="restoreFocus" />

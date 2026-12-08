@@ -1,0 +1,1095 @@
+{
+  "reviewedAt": "2026-12-08",
+  "projects": {
+    "1c7/chinese-independent-developer": {
+      "summary": "中国独立开发者的项目清单，可以了解不同个人开发实践。",
+      "category": "阅读学习"
+    },
+    "666ghj/MiroFish": {
+      "summary": "以群体智能模拟为核心的预测引擎，适合探索多主体推演。",
+      "category": "AI 与智能体"
+    },
+    "ACE-Music/ACE-Step-1.5": {
+      "summary": "可在本地运行的音乐生成模型，面向音乐创作。",
+      "category": "影音创作"
+    },
+    "Alishahryar1/free-claude-code": {
+      "summary": "汇集多种编程智能体使用方式的工具，覆盖 Claude Code 和 Codex 等。",
+      "category": "AI 与智能体"
+    },
+    "AprilNEA/OpenLogi": {
+      "summary": "Rust 编写的本地优先外设工具，支持按键和 DPI 设置。",
+      "category": "效率工具"
+    },
+    "BaaRai/ARTEX": {
+      "summary": "可自托管的自主渗透测试系统，面向有证据支持的安全发现。",
+      "category": "安全与隐私"
+    },
+    "BloopAI/vibe-kanban": {
+      "summary": "帮助组织 Claude Code、Codex 等编程智能体工作任务的工具。",
+      "category": "AI 与智能体"
+    },
+    "CloakHQ/CloakBrowser": {
+      "summary": "兼容 Playwright 的 Chromium 浏览器方案，面向自动化场景。",
+      "category": "开发工具"
+    },
+    "ComposioHQ/awesome-claude-skills": {
+      "summary": "收集 Claude 技能及相关资源的清单，便于查找扩展工具。",
+      "category": "阅读学习"
+    },
+    "Crosstalk-Solutions/project-nomad": {
+      "summary": "离线优先的知识与教育服务器，适合网络受限环境。",
+      "category": "阅读学习"
+    },
+    "D4Vinci/Scrapling": {
+      "summary": "覆盖单次请求到大规模采集的网页抓取框架。",
+      "category": "开发工具"
+    },
+    "DeusData/codebase-memory-mcp": {
+      "summary": "为开发者和智能体提供本地代码、文档与基础设施知识索引。",
+      "category": "开发工具"
+    },
+    "DietrichGebert/ponytail": {
+      "summary": "面向编程智能体的技能工具，强调减少不必要的代码。",
+      "category": "AI 与智能体"
+    },
+    "DigitalPlatDev/FreeDomain": {
+      "summary": "提供免费域名注册和 DNS 学习资料的项目。",
+      "category": "部署与运维"
+    },
+    "Droid-Deck/DroidDeck": {
+      "summary": "尝试将 SteamOS 风格体验带到 Android 的项目。",
+      "category": "游戏与娱乐"
+    },
+    "DuarteSantos8/openGym": {
+      "summary": "开源健身与自重训练记录工具，支持手机和手表。",
+      "category": "效率工具"
+    },
+    "Ebony-Vinyl/dsh-our-free-model": {
+      "summary": "为 DeepSeek Harness 接入多种模型的插件。",
+      "category": "AI 与智能体"
+    },
+    "Egonex-AI/Understand-Anything": {
+      "summary": "将代码转化为交互式知识图谱，辅助理解项目结构。",
+      "category": "开发工具"
+    },
+    "Fincept-Corporation/FinceptTerminal": {
+      "summary": "提供市场分析功能的金融应用，适合研究行情数据。",
+      "category": "数据与存储"
+    },
+    "Gathin23/cleanyourtv": {
+      "summary": "通过 Wi-Fi 精简 Android 或 Google TV 并调整主屏幕的工具。",
+      "category": "效率工具"
+    },
+    "GoogleChrome/modern-web-guidance": {
+      "summary": "为编程智能体提供现代 Web 开发实践的指导资料。",
+      "category": "开发工具"
+    },
+    "Graphify-Labs/graphify": {
+      "summary": "把代码、文档和配置等资料整理成可查询的知识图谱。",
+      "category": "开发工具"
+    },
+    "HKUDS/CLI-Anything": {
+      "summary": "探索通过命令行让智能体操作不同软件的工具集。",
+      "category": "AI 与智能体"
+    },
+    "HKUDS/DeepTutor": {
+      "summary": "面向个性化学习与辅导的智能教学项目。",
+      "category": "阅读学习"
+    },
+    "HKUDS/nanobot": {
+      "summary": "轻量级开源个人智能体，适合研究自托管助手。",
+      "category": "AI 与智能体"
+    },
+    "HunYiSage/dsh-purge": {
+      "summary": "面向 DeepSeek Harness 的可替换提示词插件，涉及模型限制绕过。",
+      "category": "AI 与智能体"
+    },
+    "Imbad0202/academic-research-skills": {
+      "summary": "覆盖研究、写作和审阅流程的 Claude Code 学术技能集。",
+      "category": "阅读学习"
+    },
+    "Infisical/infisical": {
+      "summary": "用于管理密钥、证书和访问权限的开源安全平台。",
+      "category": "安全与隐私"
+    },
+    "ItsNotRexed/Leonida": {
+      "summary": "声称将 Xbox 版 GTA 6 重编译至 PC 的项目；来源未提供更多可核实细节。",
+      "category": "游戏与娱乐"
+    },
+    "JuliusBrussee/caveman": {
+      "summary": "通过技能和本地代理压缩编程智能体输出，减少上下文消耗。",
+      "category": "AI 与智能体"
+    },
+    "JustVugg/colibri": {
+      "summary": "面向混合专家模型的分层推理引擎，区分不同设备上的专家部署。",
+      "category": "AI 与智能体"
+    },
+    "KeygraphHQ/shannon": {
+      "summary": "分析 Web 应用和 API 代码的 AI 渗透测试工具。",
+      "category": "安全与隐私"
+    },
+    "KnifeLemon/Filee": {
+      "summary": "离线拖放转换图片、文档等文件格式的工具。",
+      "category": "效率工具"
+    },
+    "Leonxlnx/taste-skill": {
+      "summary": "面向编程智能体的设计技能，包含视觉方向和参考图工作流。",
+      "category": "设计体验"
+    },
+    "MemPalace/mempalace": {
+      "summary": "为智能体提供持久记忆能力的开源系统。",
+      "category": "AI 与智能体"
+    },
+    "MisaZhu/ewokos": {
+      "summary": "面向 ARM 的微内核操作系统，支持树莓派设备。",
+      "category": "开发工具"
+    },
+    "NVIDIA/SkillSpector": {
+      "summary": "检查智能体技能中潜在漏洞与恶意模式的安全扫描器。",
+      "category": "安全与隐私"
+    },
+    "NVIDIA/auto-ontology": {
+      "summary": "用 Python 为数据构建语义与图推理层的框架。",
+      "category": "数据与存储"
+    },
+    "NandhaKishorM/laya": {
+      "summary": "针对文本输入提供选择、评分和判断的非自回归决策引擎。",
+      "category": "AI 与智能体"
+    },
+    "NawfalMotii79/PLFM_RADAR": {
+      "summary": "低成本 10.5 GHz 相控阵雷达的开源实现。",
+      "category": "科学计算"
+    },
+    "Niko1221/Strata": {
+      "summary": "面向消费级硬件的模型推理工具，支持多个桌面系统。",
+      "category": "AI 与智能体"
+    },
+    "NousResearch/hermes-agent": {
+      "summary": "面向持续使用场景的个人智能体项目。",
+      "category": "AI 与智能体"
+    },
+    "Nutlope/hallmark": {
+      "summary": "为 Claude Code、Cursor 等工具提供界面设计指导的技能。",
+      "category": "设计体验"
+    },
+    "OpenCut-app/OpenCut": {
+      "summary": "开源视频剪辑工具，为常见剪辑工作流提供选择。",
+      "category": "影音创作"
+    },
+    "OpenMontageInc/OpenMontage": {
+      "summary": "采用智能体工作流的视频制作系统，覆盖多种制作流程。",
+      "category": "影音创作"
+    },
+    "OthmanAdi/planning-with-files": {
+      "summary": "用持久文件帮助编程智能体规划和跟踪长任务。",
+      "category": "AI 与智能体"
+    },
+    "Panniantong/Agent-Reach": {
+      "summary": "帮助智能体读取和搜索社交平台及视频内容的工具。",
+      "category": "AI 与智能体"
+    },
+    "PrimeIntellect-ai/prime-agent": {
+      "summary": "面向编程与长时间自主任务的智能体。",
+      "category": "AI 与智能体"
+    },
+    "Ray-lea/Argus": {
+      "summary": "使用 Rust 和 GPUI 构建的 Windows 任务管理器。",
+      "category": "效率工具"
+    },
+    "RinDig/icm-architect": {
+      "summary": "帮助智能体把流程、想法或问题组织为工作目录的技能。",
+      "category": "AI 与智能体"
+    },
+    "Shubhamsaboo/awesome-llm-apps": {
+      "summary": "收集智能体、技能和检索增强应用实例的开源清单。",
+      "category": "阅读学习"
+    },
+    "TauricResearch/TradingAgents": {
+      "summary": "探索用多智能体协作开展金融研究的项目。",
+      "category": "数据与存储"
+    },
+    "Tencent/WeKnora": {
+      "summary": "将文档整理为可查询知识库的检索增强平台。",
+      "category": "AI 与智能体"
+    },
+    "TencentCloud/TencentDB-Agent-Memory": {
+      "summary": "面向团队协作的智能体记忆中心。",
+      "category": "AI 与智能体"
+    },
+    "Twigpine/openclaude": {
+      "summary": "面向多种运行环境的智能体和编程助手；公开介绍的具体功能有限。",
+      "category": "AI 与智能体"
+    },
+    "VectifyAI/PageIndex": {
+      "summary": "以文档索引和推理支持检索增强生成的工具。",
+      "category": "数据与存储"
+    },
+    "VoltAgent/awesome-design-md": {
+      "summary": "收集和分析品牌设计系统 DESIGN.md 文件的资料库。",
+      "category": "设计体验"
+    },
+    "VoltAgent/awesome-openclaw-skills": {
+      "summary": "分类整理 OpenClaw 技能的社区资源清单。",
+      "category": "阅读学习"
+    },
+    "Yeachan-Heo/oh-my-codex": {
+      "summary": "为 Codex 添加智能体团队、钩子和状态界面的扩展工具。",
+      "category": "AI 与智能体"
+    },
+    "Yuan1z0825/nature-skills": {
+      "summary": "辅助学术表达和科研绘图的智能体技能。",
+      "category": "阅读学习"
+    },
+    "Zackriya-Solutions/meetily": {
+      "summary": "注重隐私的跨平台 AI 会议记录工具。",
+      "category": "效率工具"
+    },
+    "ZhuLinsen/daily_stock_analysis": {
+      "summary": "结合行情、新闻与大模型的多市场股票分析工具。",
+      "category": "数据与存储"
+    },
+    "addyosmani/agent-skills": {
+      "summary": "面向编程智能体的工程技能集合。",
+      "category": "开发工具"
+    },
+    "affaan-m/ECC": {
+      "summary": "结合技能、记忆与安全机制的智能体工作环境优化工具。",
+      "category": "AI 与智能体"
+    },
+    "agentscope-ai/QwenPaw": {
+      "summary": "可部署在本机或云端的个人 AI 助手。",
+      "category": "AI 与智能体"
+    },
+    "ai-job-search-dev/ai-job-search": {
+      "summary": "在本机运行的 AI 求职工作流工具。",
+      "category": "效率工具"
+    },
+    "alibaba/open-code-review": {
+      "summary": "采用混合架构进行代码审查的工具。",
+      "category": "开发工具"
+    },
+    "alibaba/zvec": {
+      "summary": "嵌入进程运行的轻量向量数据库。",
+      "category": "数据与存储"
+    },
+    "anefzaoui/misterdownloadmanager": {
+      "summary": "开源下载管理器，面向文件下载任务。",
+      "category": "效率工具"
+    },
+    "anomalyco/opencode": {
+      "summary": "开源编程智能体，可用于协助软件开发。",
+      "category": "AI 与智能体"
+    },
+    "anthropics/claude-code": {
+      "summary": "运行在终端并理解代码库上下文的编程智能体。",
+      "category": "AI 与智能体"
+    },
+    "anthropics/financial-services": {
+      "summary": "金融服务工作流的 Claude 智能体、技能与数据连接器，覆盖投研、建模和财务核对；输出需要专业人员复核。",
+      "category": "AI 与智能体"
+    },
+    "anthropics/knowledge-work-plugins": {
+      "summary": "面向知识工作场景的开源插件集合。",
+      "category": "效率工具"
+    },
+    "anthropics/skills": {
+      "summary": "公开的智能体技能仓库，方便查找可复用技能。",
+      "category": "AI 与智能体"
+    },
+    "anywhere-labs/dsh-desktop": {
+      "summary": "面向 DeepSeek Harness 插件生态的桌面客户端。",
+      "category": "AI 与智能体"
+    },
+    "apple/container": {
+      "summary": "在 Mac 上借助轻量虚拟机创建和运行 Linux 容器。",
+      "category": "部署与运维"
+    },
+    "asgeirtj/system_prompts_leaks": {
+      "summary": "整理多种 AI 工具系统提示词的资料库。",
+      "category": "阅读学习"
+    },
+    "astrid-runtime/astrid": {
+      "summary": "面向可组合软件、强调能力安全的可移植操作系统。",
+      "category": "开发工具"
+    },
+    "ayghri/i-have-adhd": {
+      "summary": "让编程智能体更直接呈现答案的输出辅助技能。",
+      "category": "效率工具"
+    },
+    "baidu/Unlimited-SVG": {
+      "summary": "探索将视觉内容转换为 SVG 的项目。",
+      "category": "设计体验"
+    },
+    "bilalgursen/liquid-glass": {
+      "summary": "使用 WebGL 折射效果的 React 玻璃风格控件。",
+      "category": "设计体验"
+    },
+    "bilawalsidhu/gods-eye-view": {
+      "summary": "在浏览器中结合真实数据呈现卫星视角模拟。",
+      "category": "科学计算"
+    },
+    "blader/humanizer": {
+      "summary": "帮助润色文本中常见 AI 写作痕迹的智能体技能。",
+      "category": "效率工具"
+    },
+    "block/buzz": {
+      "summary": "面向群体协作的通信平台；公开介绍未说明更多功能。",
+      "category": "效率工具"
+    },
+    "bojieli/ai-agent-book": {
+      "summary": "《深入理解 AI Agent》的开源书稿、PDF 和章节代码。",
+      "category": "阅读学习"
+    },
+    "boykopovar/AnyPS5": {
+      "summary": "尝试自动将 PS5 可执行程序移植到 Linux 和 Windows 的工具。",
+      "category": "游戏与娱乐"
+    },
+    "bradautomates/claude-video": {
+      "summary": "为 Claude 提供下载视频、抽帧和转录等处理能力。",
+      "category": "影音创作"
+    },
+    "browser-use/jev-ultrafast": {
+      "summary": "面向网页操作的智能体项目。",
+      "category": "AI 与智能体"
+    },
+    "bytedance/deer-flow": {
+      "summary": "支持研究、编程和创作等长任务的智能体框架。",
+      "category": "AI 与智能体"
+    },
+    "career-ops-hq/career-ops": {
+      "summary": "扫描职位并按条件评分的开源 AI 求职助手。",
+      "category": "效率工具"
+    },
+    "cathrynlavery/diagram-design": {
+      "summary": "为多种编程智能体提供图解设计指导的技能。",
+      "category": "设计体验"
+    },
+    "ccch1mneyyy/dsh-Go": {
+      "summary": "让 DeepSeek Harness 在手机本地运行或远程控制电脑的工具。",
+      "category": "AI 与智能体"
+    },
+    "cheaper-inference/OmniRoute": {
+      "summary": "连接多个模型提供方的统一推理路由工具。",
+      "category": "AI 与智能体"
+    },
+    "chenglou/pretext": {
+      "summary": "用于文本测量与排版的工具库。",
+      "category": "开发工具"
+    },
+    "cloudflare/security-audit-skill": {
+      "summary": "面向编程智能体的多阶段安全审计技能。",
+      "category": "安全与隐私"
+    },
+    "code-yeongyu/oh-my-openagent": {
+      "summary": "扩展智能体工作流的工具；公开介绍对具体功能说明有限。",
+      "category": "AI 与智能体"
+    },
+    "codewhale-hq/Codewhale": {
+      "summary": "使用 Rust 构建、支持多模型的编程智能体，覆盖终端和桌面等场景。",
+      "category": "AI 与智能体"
+    },
+    "colbymchenry/codegraph": {
+      "summary": "预先索引代码知识图谱，并随代码变化同步更新。",
+      "category": "开发工具"
+    },
+    "daytonaio/daytona": {
+      "summary": "为运行 AI 生成代码提供隔离计算环境的基础设施。",
+      "category": "部署与运维"
+    },
+    "debpalash/VoiceStudio": {
+      "summary": "本地运行的开源语音工作室，包含声音克隆与设计功能。",
+      "category": "影音创作"
+    },
+    "decolua/9router": {
+      "summary": "为多种编程工具连接模型服务的路由工具。",
+      "category": "AI 与智能体"
+    },
+    "deepseek-ai/deepseek-harness": {
+      "summary": "以插件为核心组织功能的智能体工作框架。",
+      "category": "AI 与智能体"
+    },
+    "deepseek-ai/dsh-superagent-prototype": {
+      "summary": "探索更自主智能体系统的原型项目。",
+      "category": "AI 与智能体"
+    },
+    "dickwu/apple-design-skill": {
+      "summary": "依据 Apple 界面设计指南审阅跨平台 UI 的技能。",
+      "category": "设计体验"
+    },
+    "dmtrKovalenko/fframes": {
+      "summary": "用于程序化生成和渲染视频的框架。",
+      "category": "影音创作"
+    },
+    "earendil-works/pi": {
+      "summary": "包含统一模型接口、智能体循环和终端界面的开发工具包。",
+      "category": "AI 与智能体"
+    },
+    "eigent-ai/eigent": {
+      "summary": "可在本地使用的开源协作智能体桌面应用。",
+      "category": "AI 与智能体"
+    },
+    "elder-plinius/CL4R1T4S": {
+      "summary": "汇集多种 AI 产品系统提示词的资料库。",
+      "category": "阅读学习"
+    },
+    "elementalsouls/Claude-BugHunter": {
+      "summary": "用于发现软件缺陷和红队工作的 Claude Code 技能集。",
+      "category": "安全与隐私"
+    },
+    "emilkowalski/skills": {
+      "summary": "面向设计师与工程师的智能体技能集合。",
+      "category": "设计体验"
+    },
+    "esengine/DeepSeek-Reasonix": {
+      "summary": "面向复杂软件工程任务的编程智能体。",
+      "category": "AI 与智能体"
+    },
+    "eternity4719/HowToLiveBetter": {
+      "summary": "整理健康、财务和生活等主题的资料，并标注证据与来源。",
+      "category": "阅读学习"
+    },
+    "farion1231/cc-switch": {
+      "summary": "用于管理多个编程智能体工具的跨平台桌面助手。",
+      "category": "AI 与智能体"
+    },
+    "firecrawl/anydoc": {
+      "summary": "将办公文档、电子书和 PDF 等转换成 Markdown。",
+      "category": "效率工具"
+    },
+    "firecrawl/pdf-inspector": {
+      "summary": "用于 PDF 检查、分类和文本提取的 Rust 库。",
+      "category": "开发工具"
+    },
+    "freestylefly/awesome-gpt-image-2": {
+      "summary": "整理图像生成提示词、案例和可复用技能的资料库。",
+      "category": "影音创作"
+    },
+    "garrytan/gstack": {
+      "summary": "为智能体编写的代码提供审查、质量检查等工作流。",
+      "category": "开发工具"
+    },
+    "google/artemis": {
+      "summary": "将自然语言指令转化为 Android 操作的自动化工具。",
+      "category": "AI 与智能体"
+    },
+    "google/ax": {
+      "summary": "面向智能体编排的开源运行时。",
+      "category": "AI 与智能体"
+    },
+    "google/elephant-goldfish-model": {
+      "summary": "辅助智能体进行软件设计与审查的开源插件。",
+      "category": "开发工具"
+    },
+    "google/langextract": {
+      "summary": "借助大模型从非结构化文本提取结构化信息的 Python 库。",
+      "category": "开发工具"
+    },
+    "googleworkspace/cli": {
+      "summary": "用于调用 Google Workspace API 的社区命令行工具。",
+      "category": "效率工具"
+    },
+    "gsd-build/get-shit-done": {
+      "summary": "结合上下文管理和规格驱动开发的智能体工作流工具。",
+      "category": "开发工具"
+    },
+    "guillaumemeyer/watermarks-remover": {
+      "summary": "面向自有内容的隐私优先水印移除应用。",
+      "category": "影音创作"
+    },
+    "harry0703/MoneyPrinterTurbo": {
+      "summary": "根据主题或关键词通过 AI 工作流生成短视频。",
+      "category": "影音创作"
+    },
+    "headroomlabs-ai/headroom": {
+      "summary": "压缩工具输出、日志和检索内容，降低模型上下文占用。",
+      "category": "AI 与智能体"
+    },
+    "herdrdev/herdr": {
+      "summary": "面向编程智能体的运行环境；公开介绍未说明更多功能。",
+      "category": "AI 与智能体"
+    },
+    "hesamsheikh/awesome-openclaw-usecases": {
+      "summary": "收集 OpenClaw 实际使用案例的社区清单。",
+      "category": "阅读学习"
+    },
+    "heydamir/unslop": {
+      "summary": "帮助 Claude 调整 AI 生成界面视觉质量的设计技能。",
+      "category": "设计体验"
+    },
+    "heygen-com/hyperframes": {
+      "summary": "结合 Claude 工作流编辑和创作视频的开源工具。",
+      "category": "影音创作"
+    },
+    "hindsightai/hindsight": {
+      "summary": "为智能体提供可学习记忆的系统。",
+      "category": "AI 与智能体"
+    },
+    "hmjz100/LinkSwift": {
+      "summary": "获取多个网盘文件下载地址的 JavaScript 工具。",
+      "category": "效率工具"
+    },
+    "hydra-db/hydradb": {
+      "summary": "以对象存储为基础的图数据库。",
+      "category": "数据与存储"
+    },
+    "hypit-ai/hypit": {
+      "summary": "通过智能体工作流处理视频改编的工具。",
+      "category": "影音创作"
+    },
+    "iOfficeAI/AionUi": {
+      "summary": "支持多种命令行智能体协作的开源应用。",
+      "category": "AI 与智能体"
+    },
+    "iOfficeAI/OfficeCLI": {
+      "summary": "面向智能体读取、编辑和处理办公文档的命令行工具。",
+      "category": "效率工具"
+    },
+    "ibelick/skills": {
+      "summary": "面向使用智能体进行创作的技能集合；公开介绍细节有限。",
+      "category": "AI 与智能体"
+    },
+    "ifixai-ai/iFixAi": {
+      "summary": "面向 AI 智能体的独立审计工具，支持人工或智能体发起审查。",
+      "category": "安全与隐私"
+    },
+    "iptv-org/iptv": {
+      "summary": "汇集全球公开 IPTV 频道的清单。",
+      "category": "影音创作"
+    },
+    "jamiepine/voicebox": {
+      "summary": "支持语音克隆、听写和创作的开源语音工作室。",
+      "category": "影音创作"
+    },
+    "karpathy/autoresearch": {
+      "summary": "让智能体在单 GPU 的 nanochat 训练环境中自动开展研究。",
+      "category": "科学计算"
+    },
+    "koala73/worldmonitor": {
+      "summary": "汇集实时全球信息的开源看板，并提供 API 和 MCP 服务。",
+      "category": "数据与存储"
+    },
+    "langchain-ai/openwiki": {
+      "summary": "为代码库编写和维护智能体文档的命令行工具。",
+      "category": "开发工具"
+    },
+    "laravel/rust": {
+      "summary": "面向全栈 Web 应用的 Rust 框架。",
+      "category": "开发工具"
+    },
+    "larpcity/larp": {
+      "summary": "探索 Xbox Series 到 Windows D3D12 兼容的开源项目。",
+      "category": "游戏与娱乐"
+    },
+    "latent-spaces/brag": {
+      "summary": "将刚完成的项目整理为可分享短视频的工具。",
+      "category": "影音创作"
+    },
+    "lbjlaq/Antigravity-Manager": {
+      "summary": "用于管理和切换 Antigravity 账号的桌面工具。",
+      "category": "效率工具"
+    },
+    "lexmount/moli": {
+      "summary": "为智能体设计的 Rust 无头浏览器。",
+      "category": "开发工具"
+    },
+    "lfnovo/open-notebook": {
+      "summary": "开源笔记与知识整理工具，提供类似 NotebookLM 的使用场景。",
+      "category": "阅读学习"
+    },
+    "lukasz-madon/awesome-remote-job": {
+      "summary": "整理远程工作职位和相关资料的清单。",
+      "category": "阅读学习"
+    },
+    "margbug01/MyDouyin": {
+      "summary": "面向 macOS 和 Windows 的原生短视频桌面客户端。",
+      "category": "影音创作"
+    },
+    "mattpocock/skills": {
+      "summary": "面向软件工程工作的智能体技能集合。",
+      "category": "开发工具"
+    },
+    "meta/astryx": {
+      "summary": "可定制、面向智能体工作流的开源设计系统。",
+      "category": "设计体验"
+    },
+    "microsoft/FreeHand": {
+      "summary": "让模型通过 Bash 工具自主执行任务和管理上下文的智能体运行框架，提供终端、网页与桌面界面；命令使用本机权限。",
+      "category": "AI 与智能体"
+    },
+    "microsoft/markitdown": {
+      "summary": "将文件和办公文档转换为 Markdown 的 Python 工具。",
+      "category": "效率工具"
+    },
+    "milind-soni/OpenMausBot": {
+      "summary": "带有可供机器人使用的虚拟机的开源助手项目。",
+      "category": "AI 与智能体"
+    },
+    "moeru-ai/airi": {
+      "summary": "可自托管的虚拟陪伴助手项目。",
+      "category": "AI 与智能体"
+    },
+    "morluto/rea": {
+      "summary": "使用智能体研究应用行为及原生二进制的逆向工程工具。",
+      "category": "安全与隐私"
+    },
+    "msitarzewski/agency-agents": {
+      "summary": "为不同工作角色组织智能体的配置集合。",
+      "category": "AI 与智能体"
+    },
+    "multica-ai/andrej-karpathy-skills": {
+      "summary": "根据 Andrej Karpathy 的建议整理的 Claude Code 行为指导。",
+      "category": "AI 与智能体"
+    },
+    "multica-ai/multica": {
+      "summary": "连接多个编程智能体的团队协作工作区。",
+      "category": "AI 与智能体"
+    },
+    "mvanhorn/last30days-skill": {
+      "summary": "通过社交平台等来源研究近期话题的智能体技能。",
+      "category": "阅读学习"
+    },
+    "mxhm11cr/WSM": {
+      "summary": "尝试在 Windows 桌面运行 macOS 应用的工具。",
+      "category": "效率工具"
+    },
+    "nanocoai/nanoclaw": {
+      "summary": "可自托管的轻量常驻 AI 助手。",
+      "category": "AI 与智能体"
+    },
+    "nextlevelbuilder/ui-ux-pro-max-skill": {
+      "summary": "为界面和用户体验设计提供指导的智能体技能。",
+      "category": "设计体验"
+    },
+    "nexu-io/open-design": {
+      "summary": "本地优先的开源 AI 协作设计工作区。",
+      "category": "设计体验"
+    },
+    "nvdriver/nvdriver": {
+      "summary": "使用 Rust 编写的 NVIDIA GPU Linux 内核驱动，探索与现有 CUDA、图形和视频软件栈兼容的开放实现。",
+      "category": "开发工具"
+    },
+    "obra/superpowers": {
+      "summary": "将智能体技能与软件开发方法结合的工作框架。",
+      "category": "开发工具"
+    },
+    "odysseus-dev/odysseus": {
+      "summary": "可自托管的 AI 工作区。",
+      "category": "AI 与智能体"
+    },
+    "omacom/omarchy": {
+      "summary": "提供预设桌面体验的 Linux 系统方案。",
+      "category": "效率工具"
+    },
+    "openai/codex": {
+      "summary": "运行在终端的轻量编程智能体。",
+      "category": "AI 与智能体"
+    },
+    "openai/mcpfs": {
+      "summary": "面向 MCP 的文件系统工具。",
+      "category": "开发工具"
+    },
+    "openai/skills": {
+      "summary": "供 Codex 使用的技能目录。",
+      "category": "AI 与智能体"
+    },
+    "openclaw/openclaw": {
+      "summary": "可在多种系统和平台使用的个人 AI 智能体。",
+      "category": "AI 与智能体"
+    },
+    "paperclipai/paperclip": {
+      "summary": "用于组织和管理工作中多个智能体的开源应用。",
+      "category": "AI 与智能体"
+    },
+    "pbakaus/impeccable": {
+      "summary": "为编程智能体提供视觉设计词汇和界面审阅指导。",
+      "category": "设计体验"
+    },
+    "phuryn/pm-skills": {
+      "summary": "覆盖产品发现、策略等工作的产品经理智能体技能集合。",
+      "category": "效率工具"
+    },
+    "pingdotgg/t3code": {
+      "summary": "从电脑或手机控制 Claude Code、Codex 等编程智能体的工具。",
+      "category": "AI 与智能体"
+    },
+    "public-apis/public-apis": {
+      "summary": "收集免费公共 API 的社区清单。",
+      "category": "阅读学习"
+    },
+    "remotion-dev/remotion": {
+      "summary": "使用 React 以代码方式制作视频的工具。",
+      "category": "影音创作"
+    },
+    "rocketride-org/rocketride-server": {
+      "summary": "用于组织和运行 AI 工作流的开源智能体框架。",
+      "category": "AI 与智能体"
+    },
+    "rohitg00/agentmemory": {
+      "summary": "为编程智能体提供持久记忆的工具。",
+      "category": "AI 与智能体"
+    },
+    "rohitg00/ai-engineering-from-scratch": {
+      "summary": "围绕 AI 工程实践组织的开源学习资料。",
+      "category": "阅读学习"
+    },
+    "rtk-ai/rtk": {
+      "summary": "通过命令行代理精简开发命令输出，减少模型上下文消耗。",
+      "category": "开发工具"
+    },
+    "ruvnet/RuView": {
+      "summary": "探索利用普通 Wi-Fi 信号进行空间与生命体征感知。",
+      "category": "科学计算"
+    },
+    "ruvnet/ruflo": {
+      "summary": "用于协调多个智能体及自主工作流的框架。",
+      "category": "AI 与智能体"
+    },
+    "semantica-agi/semantica": {
+      "summary": "面向企业 AI 的图原生语义层项目。",
+      "category": "数据与存储"
+    },
+    "shanraisshan/claude-code-best-practice": {
+      "summary": "整理 Claude Code 使用与智能体工程实践的学习资料。",
+      "category": "阅读学习"
+    },
+    "shareAI-lab/learn-claude-code": {
+      "summary": "从零构建简化编程智能体的学习项目。",
+      "category": "阅读学习"
+    },
+    "sherlock-project/sherlock": {
+      "summary": "根据用户名在多个社交网络查找账号的工具。",
+      "category": "安全与隐私"
+    },
+    "sickn33/agentic-awesome-skills": {
+      "summary": "适用于多种编程助手的可复用智能体技能集合。",
+      "category": "AI 与智能体"
+    },
+    "siddharthvaddem/openscreen": {
+      "summary": "用于制作演示视频的开源工具。",
+      "category": "影音创作"
+    },
+    "sipeed/picoclaw": {
+      "summary": "面向轻量部署和日常自动化的个人智能体。",
+      "category": "AI 与智能体"
+    },
+    "snarktank/ralph": {
+      "summary": "反复执行任务直到完成需求条目的自主智能体循环。",
+      "category": "AI 与智能体"
+    },
+    "stablyai/orca": {
+      "summary": "使用已有订阅组织和运行多个编程智能体的工具。",
+      "category": "AI 与智能体"
+    },
+    "storytold/artcraft": {
+      "summary": "面向艺术家、设计师和影视创作者的创作工具。",
+      "category": "影音创作"
+    },
+    "storytold/craft-anything": {
+      "summary": "帮助理解软件工作方式并进行创作的项目；公开介绍细节有限。",
+      "category": "开发工具"
+    },
+    "storytold/photocraft": {
+      "summary": "从零使用 Rust 编写的开源照片编辑器。",
+      "category": "影音创作"
+    },
+    "thedotmack/claude-mem": {
+      "summary": "跨会话保存智能体工作上下文的持久记忆工具。",
+      "category": "AI 与智能体"
+    },
+    "thesysdev/openui": {
+      "summary": "面向生成式界面的开放标准项目。",
+      "category": "设计体验"
+    },
+    "tinyhumansai/openhuman": {
+      "summary": "面向大规模运行智能体的开源工作框架。",
+      "category": "AI 与智能体"
+    },
+    "titanwings/distilly": {
+      "summary": "将工作方法整理为智能体可复用技能的工具。",
+      "category": "AI 与智能体"
+    },
+    "tt-a1i/archify": {
+      "summary": "把想法、计划或代码库转化为交互式图解的工具。",
+      "category": "设计体验"
+    },
+    "tw93/Pake": {
+      "summary": "通过命令将网站打包成跨平台轻量桌面应用。",
+      "category": "效率工具"
+    },
+    "ultraworkers/claw-code": {
+      "summary": "使用 Rust 构建、由智能体参与管理的博物馆展览项目。",
+      "category": "游戏与娱乐"
+    },
+    "usememos/memos": {
+      "summary": "可自托管的开源日常笔记应用。",
+      "category": "效率工具"
+    },
+    "usestrix/strix": {
+      "summary": "帮助发现和修复应用漏洞的开源 AI 渗透测试工具。",
+      "category": "安全与隐私"
+    },
+    "vercel-labs/agent-browser": {
+      "summary": "供 AI 智能体操作浏览器的命令行工具。",
+      "category": "开发工具"
+    },
+    "vercel-labs/agent-desktop": {
+      "summary": "供 AI 智能体操作桌面环境的命令行工具。",
+      "category": "开发工具"
+    },
+    "vercel-labs/agent-skills": {
+      "summary": "Vercel 提供的智能体技能集合。",
+      "category": "开发工具"
+    },
+    "volcengine/OpenViking": {
+      "summary": "整合智能体记忆、知识检索与技能的上下文数据库。",
+      "category": "AI 与智能体"
+    },
+    "vorssaint/vorssaint-utils": {
+      "summary": "开源的 macOS 菜单栏工具集。",
+      "category": "效率工具"
+    },
+    "vxcontrol/pentagi": {
+      "summary": "使用自主智能体执行复杂渗透测试任务的系统。",
+      "category": "安全与隐私"
+    },
+    "warpdotdev/warp": {
+      "summary": "以终端为基础、集成智能体能力的开发环境。",
+      "category": "开发工具"
+    },
+    "wrong-nebula/sculta": {
+      "summary": "面向智能体的 Rust 三维 B-rep 建模引擎。",
+      "category": "设计体验"
+    },
+    "x1xhlol/system-prompts-and-models-of-ai-tools": {
+      "summary": "收集多种 AI 工具提示词和模型资料的仓库。",
+      "category": "阅读学习"
+    },
+    "xai-org/grok-build": {
+      "summary": "提供终端界面和扩展能力的编程智能体框架。",
+      "category": "AI 与智能体"
+    },
+    "xai-org/x-algorithm": {
+      "summary": "X 平台“为你推荐”信息流使用的算法项目。",
+      "category": "开发工具"
+    },
+    "yc-software/qm": {
+      "summary": "面向团队协作的多用户智能体框架。",
+      "category": "AI 与智能体"
+    },
+    "yetone/magpie": {
+      "summary": "汇集多个已订阅模型服务并供工具使用的项目。",
+      "category": "AI 与智能体"
+    },
+    "zhaoxuya520/reverse-skill": {
+      "summary": "面向逆向工程、授权渗透测试和安全研究的技能集合。",
+      "category": "安全与隐私"
+    }
+  },
+  "months": {
+    "2026-01": {
+      "overview": "个人助手、编程智能体与开发技能同时获得大量关注，覆盖日常自动化和代码工作流。",
+      "highlights": [
+        {
+          "repository": "openclaw/openclaw",
+          "reason": "适合关注跨平台个人助手的人；部署和使用方式仍需参考项目文档。"
+        },
+        {
+          "repository": "anomalyco/opencode",
+          "reason": "适合希望在开发中尝试开源编程智能体的读者。"
+        },
+        {
+          "repository": "obra/superpowers",
+          "reason": "将可复用技能与开发流程结合，适合研究团队如何组织智能体任务。"
+        }
+      ]
+    },
+    "2026-02": {
+      "overview": "个人智能体与安全测试工具均有显著增长，资源清单也为探索相关生态提供入口。",
+      "highlights": [
+        {
+          "repository": "KeygraphHQ/shannon",
+          "reason": "针对 Web 应用和 API 的安全测试，适合有授权的代码审查场景。"
+        },
+        {
+          "repository": "HKUDS/nanobot",
+          "reason": "轻量个人智能体适合研究自托管助手的构成。"
+        },
+        {
+          "repository": "VoltAgent/awesome-openclaw-skills",
+          "reason": "分类技能清单便于查找扩展，但具体质量仍需逐项评估。"
+        }
+      ]
+    },
+    "2026-03": {
+      "overview": "智能体协作配置与软件开发方法增长明显，自动化研究也占有一席之地。",
+      "highlights": [
+        {
+          "repository": "affaan-m/ECC",
+          "reason": "结合记忆、安全与技能，适合比较不同智能体工作环境的组织方式。"
+        },
+        {
+          "repository": "msitarzewski/agency-agents",
+          "reason": "按工作角色配置智能体，为探索分工协作提供素材。"
+        },
+        {
+          "repository": "karpathy/autoresearch",
+          "reason": "单 GPU 训练研究场景清晰，适合观察智能体如何参与实验。"
+        }
+      ]
+    },
+    "2026-04": {
+      "overview": "本月候选涵盖智能体运营的互动展览、个人助手和设计资料，展示了多样的应用方向。",
+      "highlights": [
+        {
+          "repository": "ultraworkers/claw-code",
+          "reason": "博物馆展览场景为观察智能体如何参与维护提供具体案例。"
+        },
+        {
+          "repository": "NousResearch/hermes-agent",
+          "reason": "适合关注长期使用个人智能体的读者。"
+        },
+        {
+          "repository": "VoltAgent/awesome-design-md",
+          "reason": "品牌设计系统文件可作为编写设计规范的参考。"
+        }
+      ]
+    },
+    "2026-05": {
+      "overview": "设计工作区、代码知识图谱与编程工具都获得关注，开发者可从设计和代码理解两个方向切入。",
+      "highlights": [
+        {
+          "repository": "nexu-io/open-design",
+          "reason": "本地优先协作设计适合希望研究 AI 辅助界面的团队。"
+        },
+        {
+          "repository": "Egonex-AI/Understand-Anything",
+          "reason": "交互式知识图谱可辅助阅读不熟悉的代码库。"
+        },
+        {
+          "repository": "colbymchenry/codegraph",
+          "reason": "代码变更后同步索引，适合需要反复查询代码关系的场景。"
+        }
+      ]
+    },
+    "2026-06": {
+      "overview": "本月候选覆盖自托管工作区、上下文压缩和智能体输出控制，均涉及实际使用中的工作流组织。",
+      "highlights": [
+        {
+          "repository": "odysseus-dev/odysseus",
+          "reason": "自托管工作区为希望自行部署 AI 环境的用户提供选择。"
+        },
+        {
+          "repository": "headroomlabs-ai/headroom",
+          "reason": "压缩日志和工具输出，适合上下文空间紧张的任务。"
+        },
+        {
+          "repository": "DietrichGebert/ponytail",
+          "reason": "强调减少不必要代码，适合审视智能体生成方案的复杂度。"
+        }
+      ]
+    },
+    "2026-07": {
+      "overview": "求职助手、模型路由和智能体教材同时受到关注，应用实践与学习资源并存。",
+      "highlights": [
+        {
+          "repository": "ai-job-search-dev/ai-job-search",
+          "reason": "本机运行的求职工作流适合关注个人数据处理方式的用户。"
+        },
+        {
+          "repository": "cheaper-inference/OmniRoute",
+          "reason": "多提供方路由方便比较模型接入方式，使用条件需查阅各服务。"
+        },
+        {
+          "repository": "bojieli/ai-agent-book",
+          "reason": "书稿配套章节代码，适合系统学习智能体设计与工程。"
+        }
+      ]
+    },
+    "2026-08": {
+      "overview": "智能体框架、图解工具和设计指导共同出现，既有运行环境也有表达与协作工具。",
+      "highlights": [
+        {
+          "repository": "deepseek-ai/deepseek-harness",
+          "reason": "插件式组织方式适合研究如何扩展智能体工作环境。"
+        },
+        {
+          "repository": "tt-a1i/archify",
+          "reason": "可将计划或代码库整理成图解，适合沟通复杂结构。"
+        },
+        {
+          "repository": "cathrynlavery/diagram-design",
+          "reason": "面向编程助手的图解设计指导适合制作说明性图表。"
+        }
+      ]
+    },
+    "2026-09": {
+      "overview": "本月候选涉及本地语音创作、地理信息可视化与智能体工作环境，应用场景较为分散。",
+      "highlights": [
+        {
+          "repository": "debpalash/VoiceStudio",
+          "reason": "本地语音工作室适合探索声音创作和语音处理。"
+        },
+        {
+          "repository": "bilawalsidhu/gods-eye-view",
+          "reason": "浏览器卫星视角可用于探索真实数据的可视化呈现。"
+        },
+        {
+          "repository": "hindsightai/hindsight",
+          "reason": "智能体记忆系统适合研究跨任务保留信息的方式。"
+        }
+      ]
+    },
+    "2026-10": {
+      "overview": "逆向工程、图像编辑与模型接入工具均有增长，既有开发者工具也有创作软件。",
+      "highlights": [
+        {
+          "repository": "morluto/rea",
+          "reason": "借助智能体研究应用行为和二进制，适合授权的逆向分析。"
+        },
+        {
+          "repository": "storytold/photocraft",
+          "reason": "Rust 照片编辑器适合寻找开源图像处理工具的用户。"
+        },
+        {
+          "repository": "boykopovar/AnyPS5",
+          "reason": "聚焦可执行程序移植，实际兼容范围需查看项目说明。"
+        }
+      ]
+    },
+    "2026-11": {
+      "overview": "编程智能体控制、移动端工作流和安全测试工具均在候选中，覆盖不同操作环境。",
+      "highlights": [
+        {
+          "repository": "pingdotgg/t3code",
+          "reason": "支持从电脑或手机控制编程智能体，适合跨设备操作。"
+        },
+        {
+          "repository": "ccch1mneyyy/dsh-Go",
+          "reason": "面向手机运行和远程控制场景，可作为移动端工作流参考。"
+        },
+        {
+          "repository": "BaaRai/ARTEX",
+          "reason": "自托管渗透测试系统适合有授权且需要审阅证据的安全团队。"
+        }
+      ]
+    },
+    "2026-12": {
+      "overview": "截至观察日，候选涵盖三维建模、工作目录规划与智能体协作；本月数据尚未覆盖整月。",
+      "highlights": [
+        {
+          "repository": "wrong-nebula/sculta",
+          "reason": "面向智能体的 B-rep 建模引擎适合探索程序化三维建模。"
+        },
+        {
+          "repository": "RinDig/icm-architect",
+          "reason": "把问题组织为工作目录，适合需要持久保存任务结构的智能体。"
+        },
+        {
+          "repository": "stablyai/orca",
+          "reason": "可利用已有订阅管理多个编程智能体，适合比较协作工作流。"
+        }
+      ]
+    }
+  }
+}

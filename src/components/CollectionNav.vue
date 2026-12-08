@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import type { Collection } from '../lib/model';
+import type { TrendView } from '../lib/trends';
 import ShelfIcon from './ShelfIcon.vue';
-const props = defineProps<{ collections: Collection[]; active: string; account: string; total: number; unfiled: number; counts: Record<string, number>; module: 'stars' | 'skills'; skillCount: number; skillCategories: { name: string; count: number; color: string }[]; activeSkillCategory: string }>();
-const emit = defineEmits<{ select: [category: string]; selectSkillCategory: [category: string] }>();
-const expanded = ref<'stars' | 'skills' | null>(props.module);
+const props = defineProps<{ collections: Collection[]; active: string; account: string; total: number; unfiled: number; counts: Record<string, number>; module: 'stars' | 'skills' | 'trends'; skillCount: number; skillCategories: { name: string; count: number; color: string }[]; activeSkillCategory: string; trendMonthCount: number; trendView: TrendView }>();
+const emit = defineEmits<{ select: [category: string]; selectSkillCategory: [category: string]; selectTrendView: [view: TrendView] }>();
+const expanded = ref<typeof props.module | null>(props.module);
+const trendViews: { id: TrendView; name: string; color: string }[] = [{ id: 'growth', name: '增长榜', color: '#91aaa1' }, { id: 'new', name: '本月新发现', color: '#8b9ec2' }, { id: 'highlights', name: '月度精选', color: '#c0ad83' }];
 watch(() => props.module, module => { expanded.value = module; });
-function toggleModule(module: 'stars' | 'skills', event: MouseEvent) {
+function toggleModule(module: typeof props.module, event: MouseEvent) {
   if (module === 'stars') emit('select', '');
-  else emit('selectSkillCategory', '');
+  else if (module === 'skills') emit('selectSkillCategory', '');
+  else emit('selectTrendView', 'growth');
   if (module !== props.module) return;
   event.preventDefault();
   expanded.value = expanded.value === module ? null : module;
@@ -34,9 +37,11 @@ function toggleModule(module: 'stars' | 'skills', event: MouseEvent) {
         <button v-for="category in skillCategories" :key="category.name" class="nav-button" :data-skill-category="category.name" :aria-pressed="activeSkillCategory === category.name" @click="$emit('selectSkillCategory', activeSkillCategory === category.name ? '' : category.name)"><i class="category-dot" :style="{ background: category.color }" /><span>{{ category.name }}</span><span class="nav-count">{{ category.count }}</span></button>
       </nav>
     </div>
+      <a class="nav-button module-toggle" href="#trends" :aria-current="module === 'trends' ? 'page' : undefined" :aria-expanded="expanded === 'trends'" aria-controls="trend-views" @click="toggleModule('trends', $event)"><ShelfIcon name="trending" /><span>开源趋势</span><span class="nav-count">{{ trendMonthCount }} 期</span><ShelfIcon class="module-chevron" name="chevron" /></a>
+      <div id="trend-views" v-show="expanded === 'trends'" class="module-children"><nav class="nav-group categories" aria-label="趋势视图"><button v-for="item in trendViews" :key="item.id" class="nav-button" :data-trend-view="item.id" :aria-pressed="trendView === item.id" @click="$emit('selectTrendView', item.id)"><i class="category-dot" :style="{ background: item.color }" /><span>{{ item.name }}</span></button></nav></div>
     </nav>
     <div class="sidebar-bottom">
-      <div class="source"><div class="source-label"><ShelfIcon name="github" />{{ module === 'skills' ? '个人技能仓库' : '来自 GitHub Stars' }}</div><small>{{ module === 'skills' ? skillCount + ' 个技能 · 用途与场景' : account + ' · ' + total + ' 个收录项目' }}</small></div>
+      <div class="source"><div class="source-label"><ShelfIcon :name="module === 'trends' ? 'trending' : 'github'" />{{ module === 'trends' ? '来自 Trendshift' : module === 'skills' ? '个人技能仓库' : '来自 GitHub Stars' }}</div><small>{{ module === 'trends' ? trendMonthCount + ' 期月度观察 · 增长与发现' : module === 'skills' ? skillCount + ' 个技能 · 用途与场景' : account + ' · ' + total + ' 个收录项目' }}</small></div>
       <div class="profile"><span class="avatar">C</span><div><strong>Chaim</strong><small>保持好奇，慢慢积累。</small></div><a :href="'https://github.com/' + account" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 个人主页"><ShelfIcon name="arrow" /></a></div>
     </div>
   </aside>

@@ -1,6 +1,6 @@
 # 拾星
 
-一个用于整理和查阅 GitHub Stars 与个人 Skills 的站点。网站基于 Vue 3、Vite 和 Vuetify，使用真实仓库数据与人工维护的分类、标签和笔记，支持搜索、筛选和查看详情。“我的 Skills”介绍个人技能的用途、场景、输入输出和调用方式。页面是只读静态站点，不需要登录、数据库或后端。
+一个用于整理和查阅 GitHub Stars、个人 Skills 与开源趋势的站点。网站基于 Vue 3、Vite 和 Vuetify，使用真实仓库数据与人工维护的分类、标签和笔记，支持搜索、筛选和查看详情。“我的 Skills”介绍技能用途与调用方式；“开源趋势”按月整理项目增长、首次收录和精选说明。页面是只读静态站点，不需要登录、数据库或后端。
 
 ## 本地运行
 
@@ -16,9 +16,10 @@ npm run dev
 
 ```sh
 npm run sync:stars     # 同步公开 Stars，默认账户 enjoychaim
-npm run check:content  # 校验 Stars 快照、个人内容与技能目录
+npm run sync:trends    # 用 ego-browser 整理上一个月的公开趋势候选
+npm run check:content  # 校验收藏、技能与趋势数据及中文整理
 npm run typecheck      # TypeScript 类型检查
-npm run test -- tests/content.test.ts tests/sync.test.ts tests/browse.test.ts tests/skills.test.ts
+npm run test -- tests/content.test.ts tests/sync.test.ts tests/browse.test.ts tests/skills.test.ts tests/trends.test.ts tests/trend-sync.test.ts
 npm run build          # 构建到 dist/
 npm run preview        # 本地预览构建结果
 ```
@@ -67,6 +68,18 @@ scenario: 适用场景
 - `sourceUrl` 指向来源仓库中对应的 `skills/<skill-id>/SKILL.md`。新增或更新技能时，阅读源文档并同步维护介绍与整理日期，然后运行内容校验；源实现仍在 skills 仓库维护。
 
 当前五个技能都需要在请求中明确指定名称。详情里的调用示例是可参考的文本，网站不会执行技能或安装命令。来源仓库 `ohmychaim/skills` 为私有仓库，原始文档需要相应访问权限；此站点公开展示整理后的介绍，不分发原始技能包。构建只读取本博客仓库内的内容，无需访问私有仓库或配置额外令牌。
+
+## 开源趋势
+
+通过侧栏或 `#trends` 进入，默认展示最新完整月份的增长榜；`#trends?month=2026-11` 可直达月份。支持月度增长榜、本月新发现、月度精选、用途分类、搜索、仅看未收藏与项目详情。已整理 2026 年 1–12 月各 25 个候选，共 300 条观测、221 个项目；12 月为截至采集日的进行中记录。
+
+候选来自 [Trendshift 公开月榜](https://trendshift.io/monthly)，本页按月新增 Star 重新排序，不代表全 GitHub 增长榜或 Trendshift 热度排名。来源的 `k` 等缩写显示为约数；日均按统计天数计算，相邻月份均有观测且上月增量非零时才计算日均速度变化，不能将其理解为累计 Star 增长率。首次收录只针对本观察集，首月为基线；缺失月份不补零。中文用途反映资料整理时的项目说明，不冒充当时的发布功能或增长原因。
+
+- `data/trends.json`：月份、截至日期、采集时间、来源链接与月增长事实。
+- `content/trends.json`：中文用途、分类、整理日期、每月概述和至少三项精选理由。
+- 每月初在安装并可运行 `ego-browser` 的本机执行 `npm run sync:trends`，默认刷新上一自然月；可指定 `npm run sync:trends -- --month 2026-12` 或 `npm run sync:trends -- --year 2026`。全年采集只包含已经开始的月份。
+- 命令只更新指定月份，全部采集及结构校验成功后才替换文件，失败保留原快照。检查新项目并补齐中文整理后，运行 `npm run check:content` 与趋势定向测试，再提交发布。没有中文说明或精选引用错误会阻止发布。
+- 数据来自公开页面事实与链接，整理内容为独立分析，不调用或再分发 Signal 付费 API 原始数据。构建和访客浏览均只使用本仓库静态数据，无需 Trendshift 账户、令牌或本机浏览器。
 
 ## 同步与发布
 

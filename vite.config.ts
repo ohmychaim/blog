@@ -3,11 +3,13 @@ import vue from '@vitejs/plugin-vue';
 import { resolve } from 'node:path';
 import { buildCollection } from './scripts/content';
 import { buildSkills } from './scripts/skills';
+import { buildTrends } from './scripts/trends';
 
 function collectionData(): Plugin {
   const loaders: Record<string, () => Promise<unknown>> = {
     'virtual:collection': buildCollection,
     'virtual:skills': buildSkills,
+    'virtual:trends': buildTrends,
   };
   return {
     name: 'collection-data',

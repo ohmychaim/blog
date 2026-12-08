@@ -12,6 +12,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "check:content": "tsx scripts/check-content.ts",
     "sync:stars": "tsx scripts/sync-stars.ts",
+    "sync:trends": "tsx scripts/sync-trends.ts",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run"
   },

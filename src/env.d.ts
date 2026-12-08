@@ -7,3 +7,7 @@ declare module "virtual:skills" {
   const data: import("./lib/skills").SkillCatalog;
   export default data;
 }
+declare module "virtual:trends" {
+  const data: import("./lib/trends").TrendCatalog;
+  export default data;
+}
