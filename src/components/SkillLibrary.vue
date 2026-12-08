@@ -58,14 +58,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown));
 
 <template>
   <section class="skill-library" aria-labelledby="skills-heading">
-    <div class="eyebrow">PERSONAL SKILLS / 技能库</div>
-    <div class="intro">
-      <div><h1 id="skills-heading">我的 Skills</h1><p>按用途探索个人技能，了解适用场景与调用方式。</p></div>
-    </div>
-    <div class="collection-note">
-      <div class="note-copy"><div class="note-title">明确指定技能名称</div><p>这些技能需要在请求中明确指定名称调用。以下示例仅供参考，不会在此页面执行。</p></div>
-      <div class="stats"><div class="stat"><strong>{{ catalog.skills.length }}</strong><span>收录技能</span></div><div class="stat"><strong>{{ categories.length }}</strong><span>用途分类</span></div></div>
-    </div>
+    <header class="module-header">
+      <h1 id="skills-heading">我的 Skills</h1><span class="module-meta">{{ catalog.skills.length }} 个技能 · {{ categories.length }} 个分类</span>
+      <details class="module-help"><summary>使用说明</summary><div class="module-help-content"><p>按用途查找技能，在详情中查看适用场景和调用示例。调用时需要明确指定技能名称；示例仅供参考，不会在此页面执行。</p></div></details>
+    </header>
     <div class="search-row">
       <div class="search"><ShelfIcon name="search" /><input id="skill-search" ref="searchInput" v-model="query" type="search" aria-label="搜索技能" placeholder="搜索技能、用途、场景或笔记…" autocomplete="off"><kbd>/</kbd></div>
       <div class="view-switch" aria-label="显示方式"><VBtn icon size="small" aria-label="卡片视图" :aria-pressed="view === 'grid'" @click="view = 'grid'"><ShelfIcon name="grid" /></VBtn><VBtn icon size="small" aria-label="列表视图" :aria-pressed="view === 'list'" @click="view = 'list'"><ShelfIcon name="list" /></VBtn></div>
