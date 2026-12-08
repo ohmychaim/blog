@@ -64,7 +64,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncMonth));
   <section class="trends-library" aria-labelledby="trends-heading">
     <header class="module-header trends-header">
       <h1 id="trends-heading">开源趋势</h1>
-      <VSelect id="trend-month" :model-value="monthId" :items="monthOptions" label="月份" aria-label="趋势月份" class="trend-month" variant="outlined" density="compact" hide-details bg-color="white" @update:model-value="changeMonth" />
+      <VSelect id="trend-month" :model-value="monthId" :items="monthOptions" label="月份" aria-label="趋势月份" class="filter-control trend-month" :menu-props="{ contentClass: 'filter-menu', maxHeight: 288 }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" color="primary" rounded="lg" hide-details bg-color="white" @update:model-value="changeMonth" />
       <span class="module-meta">Trendshift 月榜候选 · <span v-if="!month.complete" class="trend-partial">进行中 · 截至 {{ month.through }}</span><span v-else>完整月 · {{ month.days }} 天</span></span>
       <details class="module-help"><summary>数据说明</summary><div class="module-help-content">
         <p>{{ monthLabel(month.month) }} · {{ month.entries.length }} 个观察项目。范围为 Trendshift 当月热度榜候选，按新增 Star 重新排序，并非全 GitHub 增长榜。“约”表示来源使用缩写，保留原有精度。</p>
@@ -77,7 +77,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncMonth));
       <div class="search"><ShelfIcon name="search" /><input id="trend-search" v-model="query" type="search" aria-label="搜索趋势项目" placeholder="搜索项目、用途或分类…" autocomplete="off"></div>
     </div>
     <div class="filters trend-filters">
-      <VSelect id="trend-category" :model-value="category || null" :items="categories" class="filter-control" label="用途分类" placeholder="所有分类" persistent-placeholder aria-label="趋势用途分类" variant="outlined" density="compact" hide-details clearable bg-color="white" @update:model-value="category = $event ?? ''" />
+      <VSelect id="trend-category" :model-value="category || null" :items="categories" class="filter-control" label="用途分类" placeholder="所有分类" persistent-placeholder aria-label="趋势用途分类" :menu-props="{ contentClass: 'filter-menu', maxHeight: 288 }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" color="primary" rounded="lg" hide-details clearable bg-color="white" @update:model-value="category = $event ?? ''" />
       <label class="trend-checkbox"><input v-model="uncollectedOnly" id="trend-uncollected" type="checkbox">只看未收藏</label>
       <button v-if="hasFilters" class="reset" @click="reset">清除筛选</button>
     </div>
@@ -124,9 +124,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncMonth));
 <style scoped>
 .trends-library { min-width: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.trend-month { flex: 0 0 200px; min-width: 0; }
-.trend-month :deep(.v-field) { font-size: 12px; --v-input-control-height: 36px; --v-field-padding-top: 4px; --v-field-padding-bottom: 4px; }
-.trend-month :deep(.v-field-label) { font-size: 12px; }
+.trend-month { flex: 0 1 12rem; min-width: 0; max-width: 100%; }
 .trend-detail-links .v-icon { width: 14px; height: 14px; }
 .trend-partial { color: #7b5a24; }
 .trend-view-note, .trend-sort-note { color: var(--muted); font-size: 11px; line-height: 1.8; }
@@ -174,7 +172,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncMonth));
 .trend-detail-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 24px; font-size: 12px; }
 @media (max-width: 1000px) { .trend-project { width: 45%; } .trend-table td, .trend-table th { padding-left: 8px; padding-right: 8px; } }
 @media (max-width: 760px) {
-  .trend-month { flex: 1 1 180px; max-width: 240px; margin-left: auto; }
+  .trend-month { margin-left: auto; }
   .trend-ranking { border: 0; background: transparent; overflow: visible; }
   .trend-table, .trend-table tbody { display: block; }
   .trend-table thead { display: none; }
