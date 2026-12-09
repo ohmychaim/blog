@@ -59,16 +59,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', keydown));
         <p v-for="limit in catalog.limitations" :key="limit">{{ limit }}</p>
       </div></details>
     </header>
-    <div class="search-row">
+  <div class="filter-toolbar" role="search" aria-label="一人公司搜索与筛选">
       <div class="search"><ShelfIcon name="search" /><input id="opc-search" ref="searchInput" v-model="filters.query" type="search" aria-label="搜索一人公司项目" placeholder="搜索项目、用途、标签或笔记…" autocomplete="off"><kbd>/</kbd></div>
+    <div class="filters opc-filters">
+      <VSelect id="opc-category-filter" :model-value="category || null" :items="categoryItems" class="filter-control" label="用途分类" aria-label="按用途分类筛选项目" placeholder="所有分类" persistent-placeholder clearable @update:model-value="category = $event ?? ''" />
+      <VAutocomplete id="opc-tag-filter" :model-value="filters.tag || null" :items="tags" class="filter-control" label="标签" aria-label="按标签筛选一人公司项目" placeholder="所有标签" persistent-placeholder no-data-text="没有匹配的标签" clearable @update:model-value="filters.tag = $event ?? ''" />
+      <VSelect id="opc-scale-filter" :model-value="filters.scale || null" :items="scaleItems" class="filter-control" label="经营规模" aria-label="按经营规模筛选项目" placeholder="全部规模" persistent-placeholder clearable @update:model-value="filters.scale = $event ?? ''" />
+      <button v-if="hasFilters" class="reset" @click="reset">清除全部筛选</button>
       <div class="view-switch" aria-label="项目显示方式"><VBtn icon size="small" aria-label="一人公司卡片视图" :aria-pressed="view === 'grid'" @click="view = 'grid'"><ShelfIcon name="grid" /></VBtn><VBtn icon size="small" aria-label="一人公司列表视图" :aria-pressed="view === 'list'" @click="view = 'list'"><ShelfIcon name="list" /></VBtn></div>
     </div>
-    <div class="filters opc-filters">
-      <VSelect id="opc-category-filter" :model-value="category || null" :items="categoryItems" class="filter-control" label="用途分类" aria-label="按用途分类筛选项目" placeholder="所有分类" persistent-placeholder :menu-props="{ contentClass: 'filter-menu', maxHeight: 288 }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" rounded="lg" hide-details clearable bg-color="white" @update:model-value="category = $event ?? ''" />
-      <VAutocomplete id="opc-tag-filter" :model-value="filters.tag || null" :items="tags" class="filter-control" label="标签" aria-label="按标签筛选一人公司项目" placeholder="所有标签" persistent-placeholder no-data-text="没有匹配的标签" :menu-props="{ contentClass: 'filter-menu', maxHeight: 288 }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" rounded="lg" hide-details clearable bg-color="white" @update:model-value="filters.tag = $event ?? ''" />
-      <VSelect id="opc-scale-filter" :model-value="filters.scale || null" :items="scaleItems" class="filter-control" label="经营规模" aria-label="按经营规模筛选项目" placeholder="全部规模" persistent-placeholder :menu-props="{ contentClass: 'filter-menu', maxHeight: 288 }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" rounded="lg" hide-details clearable bg-color="white" @update:model-value="filters.scale = $event ?? ''" />
-      <button v-if="hasFilters" class="reset" @click="reset">清除全部筛选</button>
-    </div>
+  </div>
     <div ref="resultsHeading" class="results-heading"><h2>{{ category || '全部项目' }} <span role="status" aria-live="polite" aria-atomic="true">{{ matches.length }} 个项目</span></h2><label class="sort">排序<select v-model="filters.sort" aria-label="一人公司项目排序"><option value="name">项目名称</option><option value="reviewed">最近整理</option></select></label></div>
     <div v-if="visible.length" class="project-grid opc-grid" :class="{ list: view === 'list' }">
       <article v-for="entry in visible" :key="entry.project.id" class="project-card" :data-opc-project="entry.project.id">
@@ -93,5 +93,4 @@ onBeforeUnmount(() => window.removeEventListener('keydown', keydown));
 .opc-grid.list .project-card { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); }
 .opc-grid.list .description, .opc-grid.list .personal-note, .opc-grid.list .tags { grid-column: 2; grid-row: auto; }
 .opc-grid.list .card-top { grid-row: 1 / 4; }
-@media (max-width: 760px) { .opc-filters .v-autocomplete :deep(input) { font-size: 1rem; } }
 </style>

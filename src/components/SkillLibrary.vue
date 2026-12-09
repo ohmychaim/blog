@@ -62,15 +62,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown));
       <h1 id="skills-heading">技能手册</h1><span class="module-meta">{{ catalog.skills.length }} 个技能 · {{ categories.length }} 个分类</span>
       <details class="module-help"><summary>使用说明</summary><div class="module-help-content"><p>按用途查找技能，在详情中查看场景、调用方式和依赖。多数技能需明确点名，本地文档读取可自动匹配。介绍依据源文档整理，不代表运行实测；示例不会在此页面执行。</p></div></details>
     </header>
-    <div class="search-row">
+  <div class="filter-toolbar" role="search" aria-label="技能搜索与筛选">
       <div class="search"><ShelfIcon name="search" /><input id="skill-search" ref="searchInput" v-model="query" type="search" aria-label="搜索技能" placeholder="搜索技能、用途、场景或笔记…" autocomplete="off"><kbd>/</kbd></div>
+    <div class="filters">
+      <VSelect id="skill-category-filter" :model-value="category || null" class="filter-control" aria-label="按分类筛选技能" label="分类" placeholder="所有分类" persistent-placeholder :items="categoryItems" clearable @update:model-value="category = $event ?? ''" />
+      <VAutocomplete id="skill-tag-filter" :model-value="tag || null" class="filter-control" aria-label="按标签筛选技能" label="标签" placeholder="所有标签" persistent-placeholder :items="tags" clearable no-data-text="没有匹配的标签" @update:model-value="tag = $event ?? ''" />
+      <button v-if="hasFilters" class="reset" @click="reset">清除全部筛选</button>
       <div class="view-switch" aria-label="显示方式"><VBtn icon size="small" aria-label="卡片视图" :aria-pressed="view === 'grid'" @click="view = 'grid'"><ShelfIcon name="grid" /></VBtn><VBtn icon size="small" aria-label="列表视图" :aria-pressed="view === 'list'" @click="view = 'list'"><ShelfIcon name="list" /></VBtn></div>
     </div>
-    <div class="filters">
-      <VSelect id="skill-category-filter" :model-value="category || null" class="filter-control" aria-label="按分类筛选技能" label="分类" placeholder="所有分类" persistent-placeholder :items="categoryItems" :menu-props="{ contentClass: 'filter-menu' }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" color="primary" bg-color="white" rounded="lg" hide-details clearable @update:model-value="category = $event ?? ''" />
-      <VAutocomplete id="skill-tag-filter" :model-value="tag || null" class="filter-control" aria-label="按标签筛选技能" label="标签" placeholder="所有标签" persistent-placeholder :items="tags" :menu-props="{ contentClass: 'filter-menu' }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" color="primary" bg-color="white" rounded="lg" hide-details clearable no-data-text="没有匹配的标签" @update:model-value="tag = $event ?? ''" />
-      <button v-if="hasFilters" class="reset" @click="reset">清除全部筛选</button>
-    </div>
+  </div>
     <div class="results-heading"><h2>{{ category || '全部技能' }} <span aria-live="polite">{{ matches.length }} 项</span></h2></div>
     <div v-if="!catalog.skills.length" class="empty"><ShelfIcon name="inbox" /><h3>尚未收录技能</h3><p>技能库还没有内容。</p></div>
     <div v-else-if="!matches.length" class="empty"><ShelfIcon name="search" /><h3>没有找到匹配的技能</h3><p>试试其他关键词，或清除筛选后重新浏览。</p><VBtn variant="outlined" color="primary" @click="reset">清除全部筛选</VBtn></div>
