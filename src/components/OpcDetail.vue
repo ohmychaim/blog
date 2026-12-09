@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import type { OpcAssessment, OpcCatalog, OpcMetric, OpcSource, OpcView } from '../lib/opc-model';
-import { eventTypeLabels, opcProjectCategory, scaleLabels, viewLabels } from '../lib/opc';
+import { eventTypeLabels, opcProjectCategory, scaleLabels, summaryBasisLabels, viewLabels } from '../lib/opc';
 import ShelfIcon from './ShelfIcon.vue';
 
 const props = defineProps<{ catalog: OpcCatalog; active: boolean }>();
@@ -48,7 +48,9 @@ watch(() => props.active, active => { if (!active) close(); });
     <div v-if="item && selected" class="detail-shell">
       <header class="dialog-header"><span>{{ viewLabels[selected.kind] }}详情</span><div class="header-actions"><VBtn v-if="history.length" variant="text" size="small" aria-label="返回上一条详情" @click="back">返回</VBtn><VBtn icon size="small" aria-label="关闭详情" @click="close"><ShelfIcon name="close" /></VBtn></div></header>
       <div class="detail-scroll opc-detail">
-        <h2 id="opc-detail-title" ref="titleElement" tabindex="-1">{{ item.title }}</h2><p class="summary">{{ item.summary }}</p>
+        <h2 id="opc-detail-title" ref="titleElement" tabindex="-1">{{ item.title }}</h2>
+        <h3 v-if="project">{{ summaryBasisLabels[project.summaryBasis] }}</h3><p class="summary">{{ item.summary }}</p>
+        <template v-if="project"><h3>前景推测</h3><p>{{ project.outlook }}</p><p class="observed">基于公开介绍推测，尚不代表需求、付费意愿或经营结果已获验证。</p></template>
         <div v-if="event" class="metadata"><span>{{ eventTypeLabels[event.type] }}</span><span>{{ event.occurredOn ?? '日期待核实' }} · {{ event.dateBasis === 'occurred' ? '发生日期' : event.dateBasis === 'published' ? '原始发布日期' : '日期未知' }}</span></div>
         <div v-if="project" class="metadata"><span>{{ opcProjectCategory(project) }}</span><span>阶段：{{ project.stage ?? '未知' }}</span><span>当前规模：{{ assessments[0] ? scaleLabels[assessments[0].status] : '未知' }}</span></div>
         <div v-if="person && person.aliases.length" class="metadata"><span>别名：{{ person.aliases.join('、') }}</span></div>

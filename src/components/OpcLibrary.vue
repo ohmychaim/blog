@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import type { OpcCatalog, OpcView } from '../lib/opc-model';
-import { buildOpcProjects, filterOpcProjects, scaleLabels } from '../lib/opc';
+import { buildOpcProjects, filterOpcProjects, scaleLabels, summaryBasisLabels } from '../lib/opc';
 import type { OpcProjectEntry, OpcProjectFilters } from '../lib/opc';
 import ShelfIcon from './ShelfIcon.vue';
 import OpcDetail from './OpcDetail.vue';
@@ -54,7 +54,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', keydown));
       <span class="module-meta">{{ catalog.projects.length }} 个项目 · 按用途分类 · 整理于 {{ catalog.collectedAt.slice(0, 10) }}</span>
       <details class="module-help"><summary>数据说明</summary><div class="module-help-content">
         <p>按项目用途与公开介绍整理，不代表全部已确认单人经营。经营规模保留自述及待核实状态，可单独筛选。</p>
-        <p>标签用于查找项目功能与场景，不代表已验证产品效果。来源、规模依据及历史资料可在项目详情查看。</p>
+        <p>需求按公开介绍概括；原文未明确时标为“需求推测”或“需求待明确”。前景均为基于现有资料的条件推测，不代表市场验证或收入预测；原始介绍与来源保留在详情。</p>
         <p v-for="channel in catalog.channels" :key="channel.name"><strong>{{ channel.name }}</strong>：{{ channel.coverage }} <a v-for="url in channel.urls" :key="url" :href="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></p>
         <p v-for="limit in catalog.limitations" :key="limit">{{ limit }}</p>
       </div></details>
@@ -73,8 +73,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', keydown));
     <div v-if="visible.length" class="project-grid opc-grid" :class="{ list: view === 'list' }">
       <article v-for="entry in visible" :key="entry.project.id" class="project-card" :data-opc-project="entry.project.id">
         <div class="card-top"><span class="repo-icon" :style="{ '--icon-fg': categoryColors.get(entry.category), '--icon-bg': categoryColors.get(entry.category) + '22' }" aria-hidden="true"><ShelfIcon name="spark" /></span><div class="repo-heading"><button class="project-title" :aria-label="'查看 ' + entry.project.name + ' 详情'" @click="open(entry, $event)">{{ entry.project.name }}</button><div class="owner">{{ entry.operators }}</div></div><a class="repo-github" :href="entry.project.url" target="_blank" rel="noopener noreferrer" :aria-label="'打开 ' + entry.project.name + ' 公开主页'"><ShelfIcon name="arrow" /></a></div>
-        <p class="description">{{ entry.project.summary }}</p>
-        <div v-if="entry.project.audience" class="personal-note"><span>适用场景</span>{{ entry.project.audience }}</div>
+        <p class="description project-need"><span class="need-label">{{ summaryBasisLabels[entry.project.summaryBasis] }}</span>{{ entry.project.summary }}</p>
+        <div class="personal-note project-outlook"><span>前景 · 推测</span>{{ entry.project.outlook }}</div>
         <div class="tags"><button v-for="tag in entry.project.tags" :key="tag" class="tag" :class="{ chosen: filters.tag === tag }" :aria-label="'筛选标签 ' + tag" :aria-pressed="filters.tag === tag" @click="toggleTag(tag)">{{ tag }}</button></div>
         <div class="card-bottom"><button class="category-link" :aria-label="'筛选分类 ' + entry.category" :aria-pressed="category === entry.category" @click="category = category === entry.category ? '' : entry.category">{{ entry.category }}</button><span class="status unset">{{ scaleLabels[entry.scale] }}</span></div>
       </article>
@@ -88,6 +88,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', keydown));
 <style scoped>
 .opc-library { min-width: 0; }
 .module-help-content a { display: inline-block; margin-left: 6px; overflow-wrap: anywhere; }
+.project-need { display: block; min-height: 0; }
+.need-label { margin-right: .375rem; color: var(--accent); font-size: .6875rem; font-weight: 600; }
+.project-outlook > span { font-size: .6875rem; }
+.opc-grid.list .project-outlook { display: block; }
 .category-link { text-align: left; }
 .category-link[aria-pressed=true], .tag.chosen { color: var(--accent); background: var(--tint); }
 .opc-grid.list .project-card { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); }

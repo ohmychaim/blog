@@ -70,6 +70,25 @@ describe('OPC content validation', () => {
     const { snapshot, content } = opcFixture(); delete content.events.event;
     expect(() => buildOpcCatalog(snapshot, content)).toThrow(/content\/opc\.json\.events\.event/);
   });
+  it.each([
+    ['summaryBasis', undefined], ['summaryBasis', 'verified'],
+    ['summary', '需'.repeat(91)], ['summary', '帮助客户\n解决问题'],
+    ['outlook', undefined], ['outlook', ''], ['outlook', 'English only'], ['outlook', '前'.repeat(121)],
+  ])('rejects unusable project analysis at %s', (field, value) => {
+    const { snapshot, content } = opcFixture();
+    Object.assign(content.projects.project, { [field]: value });
+    expect(() => buildOpcCatalog(snapshot, content)).toThrow(`content/opc.json.projects.project.${field}`);
+  });
+  it.each(['stated', 'inferred', 'unclear'] as const)('retains %s demand labels and makes inferred outlook searchable', summaryBasis => {
+    const { snapshot, content } = opcFixture();
+    content.projects.project.summaryBasis = summaryBasis;
+    content.projects.project.summary = '帮助小团队集中查找资料，减少跨工具反复搜索。';
+    const catalog = buildOpcCatalog(snapshot, content);
+    expect(catalog.projects[0]).toMatchObject({ summaryBasis, summary: content.projects.project.summary, outlook: content.projects.project.outlook });
+    expect(catalog.projects[0].searchText).toContain('持续付费意愿');
+    expect(catalog.projects[0].sourceIds).toEqual(snapshot.projects[0].sourceIds);
+    expect(catalog.events[0].summary).toBe(content.events.event.summary);
+  });
   it('enforces monetary currency and period while retaining user counts and ranges', () => {
     const { snapshot } = opcFixture();
     snapshot.events[0].metrics = [{ type: 'users', value: { min: 2, max: 4 }, currency: null, period: '月', basis: 'estimated', sourceIds: ['source'] }];

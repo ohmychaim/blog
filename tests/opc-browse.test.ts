@@ -19,6 +19,7 @@ describe('OPC project library', () => {
     content.projects.project.tags = ['知识库', '写作'];
     snapshot.projects.push({ ...project, id: 'other', industry: '设计', name: 'Other', assessments: [{ ...project.assessments[0], status: 'small-team' }] });
     content.projects.other = { ...content.projects.project, tags: ['知识库检索'] };
+    content.projects.project.outlook = '需验证持续付费意愿和服务成本。';
     const rows = buildOpcProjects(buildOpcCatalog(snapshot, content));
     expect(filterOpcProjects(rows, defaults).map(entry => entry.project.id)).toEqual(['other', 'project']);
     expect(filterOpcProjects(rows, { ...defaults, query: '  MAKER  ', category: '软件', tag: '知识库', scale: 'self-reported-solo' }).map(entry => entry.project.id)).toEqual(['project']);
@@ -26,6 +27,7 @@ describe('OPC project library', () => {
     expect(filterOpcProjects(rows, { ...defaults, query: '找不到的产品' })).toEqual([]);
     expect(filterOpcProjects(rows, { ...defaults, scale: 'small-team' }).map(entry => entry.project.id)).toEqual(['other']);
     expect(filterOpcProjects(rows, { ...defaults, tag: '知识库' }).map(entry => entry.project.id)).toEqual(['project']);
+    expect(filterOpcProjects(rows, { ...defaults, query: '服务成本' }).map(entry => entry.project.id)).toEqual(['project']);
   });
 
   it('uses the latest scale while leaving historical event evidence unchanged', () => {

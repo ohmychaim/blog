@@ -164,16 +164,24 @@ function validateContent(input: unknown, snapshot: OpcSnapshot): OpcContent {
       const p = `content/opc.json.${key}.${entity.id}`, note = obj(notes[entity.id], p);
       for (const field of ['title', 'summary', 'notes'] as const) { const text = str(note[field], `${p}.${field}`); if (!/[\u3400-\u9fff]/u.test(text)) fail(`${p}.${field}`, 'requires Chinese text'); }
       if (note.audience !== null) str(note.audience, `${p}.audience`); list(note.tags, `${p}.tags`); day(note.reviewedOn, `${p}.reviewedOn`);
+      if (key === 'projects') {
+        one(note.summaryBasis, ['stated', 'inferred', 'unclear'], `${p}.summaryBasis`);
+        for (const [field, limit] of [['summary', 90], ['outlook', 120]] as const) {
+          const text = str(note[field], `${p}.${field}`);
+          if (!/[\u3400-\u9fff]/u.test(text)) fail(`${p}.${field}`, 'requires Chinese text');
+          if (text.length > limit || /[\r\n]/u.test(text)) fail(`${p}.${field}`, `must be a single concise line of at most ${limit} characters`);
+        }
+      }
     }
   }
   return content as unknown as OpcContent;
 }
 export function buildOpcCatalog(input: unknown, contentInput: unknown): OpcCatalog {
   const snapshot = validateOpcSnapshot(input), content = validateContent(contentInput, snapshot);
-  const render = (note: OpcNote) => {
+  const render = <T extends OpcNote>(note: T) => {
     const notesHtml = sanitizeHtml(markdown.render(note.notes), { allowedTags: ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'blockquote', 'pre', 'code', 'a', 'em', 'strong', 's', 'hr', 'br'], allowedAttributes: { a: ['href', 'title'] }, allowedSchemes: ['http', 'https', 'mailto'], allowProtocolRelative: false });
     const notesText = markdown.utils.unescapeAll(sanitizeHtml(notesHtml, { allowedTags: [], allowedAttributes: {}, textFilter: text => text + ' ' })).replace(/\s+/g, ' ').trim();
-    return { ...note, notesHtml, searchText: [note.title, note.summary, note.audience, notesText, ...note.tags].filter(Boolean).join(' ').toLowerCase() };
+    return { ...note, notesHtml, searchText: [note.title, note.summary, note.audience, notesText, ...note.tags, 'outlook' in note ? note.outlook : ''].filter(Boolean).join(' ').toLowerCase() };
   };
   return { ...snapshot, people: snapshot.people.map(x => ({ ...x, ...render(content.people[x.id]) })), projects: snapshot.projects.map(x => ({ ...x, ...render(content.projects[x.id]) })), events: snapshot.events.map(x => ({ ...x, ...render(content.events[x.id]) })) };
 }

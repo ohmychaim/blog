@@ -1,4 +1,4 @@
-import type { OpcAssessment, OpcCatalog, OpcEventType, OpcPresentation, OpcProject, OpcScale, OpcView } from './opc-model';
+import type { OpcAssessment, OpcCatalog, OpcEventType, OpcProjectPresentation, OpcProject, OpcScale, OpcSummaryBasis, OpcView } from './opc-model';
 
 export const scaleLabels: Record<OpcScale, string> = {
   'self-reported-solo': '本人／官方称单人运营', candidate: '候选，规模待核实', 'small-team': '小团队', 'out-of-scope': '范围外',
@@ -7,6 +7,7 @@ export const eventTypeLabels: Record<OpcEventType, string> = {
   launch: '发布', update: '更新', review: '复盘', revenue: '收入', pivot: '转型', sale: '出售', shutdown: '停运', discussion: '讨论',
 };
 export const viewLabels: Record<OpcView, string> = { events: '历史动态', projects: '项目', people: '人物' };
+export const summaryBasisLabels: Record<OpcSummaryBasis, string> = { stated: '需求', inferred: '需求推测', unclear: '需求待明确' };
 
 export interface OpcProjectFilters {
   query: string;
@@ -17,7 +18,7 @@ export interface OpcProjectFilters {
 }
 
 export interface OpcProjectEntry {
-  project: OpcProject & OpcPresentation;
+  project: OpcProject & OpcProjectPresentation;
   category: string;
   scale: OpcScale;
   operators: string;

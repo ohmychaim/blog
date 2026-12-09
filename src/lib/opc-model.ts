@@ -92,17 +92,23 @@ export interface OpcNote {
   tags: string[];
   reviewedOn: string;
 }
+export type OpcSummaryBasis = 'stated' | 'inferred' | 'unclear';
+export interface OpcProjectNote extends OpcNote {
+  summaryBasis: OpcSummaryBasis;
+  outlook: string;
+}
 export interface OpcContent {
   people: Record<string, OpcNote>;
-  projects: Record<string, OpcNote>;
+  projects: Record<string, OpcProjectNote>;
   events: Record<string, OpcNote>;
 }
 export interface OpcPresentation extends OpcNote {
   notesHtml: string;
   searchText: string;
 }
+export type OpcProjectPresentation = OpcPresentation & OpcProjectNote;
 export interface OpcCatalog extends Omit<OpcSnapshot, 'people' | 'projects' | 'events'> {
   people: (OpcPerson & OpcPresentation)[];
-  projects: (OpcProject & OpcPresentation)[];
+  projects: (OpcProject & OpcProjectPresentation)[];
   events: (OpcEvent & OpcPresentation)[];
 }
