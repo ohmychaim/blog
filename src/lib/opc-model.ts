@@ -106,10 +106,3 @@ export interface OpcCatalog extends Omit<OpcSnapshot, 'people' | 'projects' | 'e
   projects: (OpcProject & OpcPresentation)[];
   events: (OpcEvent & OpcPresentation)[];
 }
-export interface OpcFilters {
-  query: string;
-  industry: string;
-  scale: OpcScale | '' | 'all';
-  eventType: OpcEventType | '';
-  range: 'recent' | 'all';
-}

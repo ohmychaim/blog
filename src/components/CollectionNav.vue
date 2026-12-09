@@ -2,11 +2,9 @@
 import { ref, watch } from 'vue';
 import type { Collection } from '../lib/model';
 import type { TrendView } from '../lib/trends';
-import type { OpcView } from '../lib/opc-model';
-import { viewLabels } from '../lib/opc';
 import ShelfIcon from './ShelfIcon.vue';
-const props = defineProps<{ collections: Collection[]; active: string; account: string; total: number; unfiled: number; counts: Record<string, number>; module: 'stars' | 'skills' | 'trends' | 'opc'; skillCount: number; skillCategories: { name: string; count: number; color: string }[]; activeSkillCategory: string; trendMonthCount: number; trendView: TrendView; opcView: OpcView }>();
-const emit = defineEmits<{ select: [category: string]; selectSkillCategory: [category: string]; selectTrendView: [view: TrendView]; selectOpcView: [view: OpcView] }>();
+const props = defineProps<{ collections: Collection[]; active: string; account: string; total: number; unfiled: number; counts: Record<string, number>; module: 'stars' | 'skills' | 'trends' | 'opc'; skillCount: number; skillCategories: { name: string; count: number; color: string }[]; activeSkillCategory: string; trendMonthCount: number; trendView: TrendView; opcCount: number; opcCategories: { name: string; count: number; color: string }[]; activeOpcCategory: string }>();
+const emit = defineEmits<{ select: [category: string]; selectSkillCategory: [category: string]; selectTrendView: [view: TrendView]; selectOpcCategory: [category: string] }>();
 const collapsed = defineModel<boolean>('collapsed', { required: true });
 const expanded = ref<typeof props.module | null>(props.module);
 const trendViews: { id: TrendView; name: string; color: string }[] = [{ id: 'growth', name: '增长榜', color: '#91aaa1' }, { id: 'new', name: '本月新发现', color: '#8b9ec2' }, { id: 'highlights', name: '月度精选', color: '#c0ad83' }];
@@ -14,7 +12,7 @@ watch(() => props.module, module => { expanded.value = module; });
 function toggleModule(module: typeof props.module, event: MouseEvent) {
   if (module === 'stars') emit('select', '');
   else if (module === 'skills') emit('selectSkillCategory', '');
-  else if (module === 'opc') emit('selectOpcView', 'events');
+  else if (module === 'opc') emit('selectOpcCategory', '');
   else emit('selectTrendView', 'growth');
   if (collapsed.value) { expanded.value = module; return; }
   if (module !== props.module) return;
@@ -31,8 +29,8 @@ function toggleModule(module: typeof props.module, event: MouseEvent) {
     <nav id="sidebar-modules" class="module-nav" aria-label="内容模块">
       <a class="nav-button module-toggle" href="#trends" aria-label="开源风向" :title="collapsed ? '开源风向' : undefined" :aria-current="module === 'trends' ? 'page' : undefined" :aria-expanded="!collapsed && expanded === 'trends'" aria-controls="trend-views" @click="toggleModule('trends', $event)"><ShelfIcon name="trending" /><span>开源风向</span><span class="nav-count">{{ trendMonthCount }} 期</span><ShelfIcon class="module-chevron" name="chevron" /></a>
       <div id="trend-views" v-show="!collapsed && expanded === 'trends'" class="module-children"><nav class="nav-group categories" aria-label="趋势视图"><button v-for="item in trendViews" :key="item.id" class="nav-button" :data-trend-view="item.id" :aria-pressed="trendView === item.id" @click="$emit('selectTrendView', item.id)"><i class="category-dot" :style="{ background: item.color }" /><span>{{ item.name }}</span></button></nav></div>
-      <a class="nav-button module-toggle" href="#opc" aria-label="一人公司" :title="collapsed ? '一人公司' : undefined" :aria-current="module === 'opc' ? 'page' : undefined" :aria-expanded="!collapsed && expanded === 'opc'" aria-controls="opc-views" @click="toggleModule('opc', $event)"><ShelfIcon name="person" /><span>一人公司</span><ShelfIcon class="module-chevron" name="chevron" /></a>
-      <div id="opc-views" v-show="!collapsed && expanded === 'opc'" class="module-children"><nav class="nav-group categories" aria-label="一人公司视图"><button v-for="(label, key) in viewLabels" :key="key" class="nav-button" :data-opc-view="key" :aria-pressed="opcView === key" @click="$emit('selectOpcView', key)"><i class="category-dot" /><span>{{ label }}</span></button></nav></div>
+      <a class="nav-button module-toggle" href="#opc" aria-label="一人公司" :title="collapsed ? '一人公司' : undefined" :aria-current="module === 'opc' ? 'page' : undefined" :aria-expanded="!collapsed && expanded === 'opc'" aria-controls="opc-categories" @click="toggleModule('opc', $event)"><ShelfIcon name="person" /><span>一人公司</span><span class="nav-count">{{ opcCount }}</span><ShelfIcon class="module-chevron" name="chevron" /></a>
+      <div id="opc-categories" v-show="!collapsed && expanded === 'opc'" class="module-children"><nav class="nav-group categories" aria-label="一人公司项目分类"><button v-for="category in opcCategories" :key="category.name" class="nav-button" :data-opc-category="category.name" :aria-pressed="activeOpcCategory === category.name" @click="$emit('selectOpcCategory', activeOpcCategory === category.name ? '' : category.name)"><i class="category-dot" :style="{ background: category.color }" /><span>{{ category.name }}</span><span class="nav-count">{{ category.count }}</span></button></nav></div>
       <a class="nav-button module-toggle" href="#stars" aria-label="开源收藏" :title="collapsed ? '开源收藏' : undefined" :aria-current="module === 'stars' ? 'page' : undefined" :aria-expanded="!collapsed && expanded === 'stars'" aria-controls="star-categories" @click="toggleModule('stars', $event)"><ShelfIcon name="star" /><span>开源收藏</span><span class="nav-count">{{ total }}</span><ShelfIcon class="module-chevron" name="chevron" /></a>
       <div id="star-categories" v-show="!collapsed && expanded === 'stars'" class="module-children">
     <nav class="nav-group categories" aria-label="主分类">
@@ -54,3 +52,7 @@ function toggleModule(module: typeof props.module, event: MouseEvent) {
     <button class="sidebar-toggle" type="button" :aria-label="collapsed ? '展开侧栏' : '收起侧栏'" :title="collapsed ? '展开侧栏' : '收起侧栏'" :aria-expanded="!collapsed" aria-controls="sidebar-modules" @click="collapsed = !collapsed"><ShelfIcon name="chevron" /></button>
   </aside>
 </template>
+
+<style scoped>
+#opc-categories .nav-button { font-size: .75rem; gap: 6px; }
+</style>

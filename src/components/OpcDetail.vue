@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import type { OpcAssessment, OpcCatalog, OpcMetric, OpcSource, OpcView } from '../lib/opc-model';
-import { eventTypeLabels, scaleLabels, viewLabels } from '../lib/opc';
+import { eventTypeLabels, opcProjectCategory, scaleLabels, viewLabels } from '../lib/opc';
 import ShelfIcon from './ShelfIcon.vue';
 
 const props = defineProps<{ catalog: OpcCatalog; active: boolean }>();
@@ -50,16 +50,19 @@ watch(() => props.active, active => { if (!active) close(); });
       <div class="detail-scroll opc-detail">
         <h2 id="opc-detail-title" ref="titleElement" tabindex="-1">{{ item.title }}</h2><p class="summary">{{ item.summary }}</p>
         <div v-if="event" class="metadata"><span>{{ eventTypeLabels[event.type] }}</span><span>{{ event.occurredOn ?? '日期待核实' }} · {{ event.dateBasis === 'occurred' ? '发生日期' : event.dateBasis === 'published' ? '原始发布日期' : '日期未知' }}</span></div>
-        <div v-if="project" class="metadata"><span>{{ project.industry }}</span><span>阶段：{{ project.stage ?? '未知' }}</span><span>当前规模：{{ assessments[0] ? scaleLabels[assessments[0].status] : '未知' }}</span></div>
+        <div v-if="project" class="metadata"><span>{{ opcProjectCategory(project) }}</span><span>阶段：{{ project.stage ?? '未知' }}</span><span>当前规模：{{ assessments[0] ? scaleLabels[assessments[0].status] : '未知' }}</span></div>
         <div v-if="person && person.aliases.length" class="metadata"><span>别名：{{ person.aliases.join('、') }}</span></div>
+        <div v-if="item.tags.length" class="tags"><span v-for="tag in item.tags" :key="tag" class="tag">{{ tag }}</span></div>
         <template v-if="project"><h3>用途与经营</h3><p>目标用户：{{ project.audience ?? '未知' }}</p><p>商业模式：{{ project.businessModel ?? '未知' }}</p><p v-for="operator in project.operators" :key="operator.personId">角色：{{ catalog.people.find(p => p.id === operator.personId)?.name ?? operator.personId }} · {{ operator.role }}</p></template>
         <template v-if="event"><h3>事件事实</h3><p>{{ event.fact }}</p><h3>事件时的项目规模判断</h3><div v-for="entry in eventAssessments" :key="entry.project?.id" class="assessment"><strong>{{ entry.project?.name ?? '未知项目' }}：{{ entry.assessment ? scaleLabels[entry.assessment.status] : '未记录判断' }}</strong><template v-if="entry.assessment"><p>适用 {{ entry.assessment.asOf }} · 证据日期 {{ entry.assessment.evidenceOn ?? '未知' }} · 核实 {{ entry.assessment.checkedOn }}</p><p>{{ entry.assessment.note }}</p><p>依据：{{ assessmentSources(entry.assessment) }}</p></template></div></template>
         <template v-if="item.notes"><h3>整理与限制</h3><div class="notes" v-html="item.notesHtml"></div></template>
         <template v-if="event && event.metrics.length"><h3>经营指标</h3><div v-for="(metric, index) in event.metrics" :key="index" class="metric"><strong>{{ metricNames[metric.type] }}</strong> {{ metricValue(metric) }}<p>来源：{{ metric.sourceIds.map(sourceTitle).join('、') }}</p></div></template>
         <template v-if="project && assessments.length"><h3>规模判断记录</h3><div v-for="assessment in assessments" :key="assessment.id" class="assessment"><strong>{{ scaleLabels[assessment.status] }}</strong><p>适用 {{ assessment.asOf }} · 证据日期 {{ assessment.evidenceOn ?? '未知' }} · 核实 {{ assessment.checkedOn }}</p><p>{{ assessment.note }}</p><p>依据：{{ assessmentSources(assessment) }}</p></div></template>
+        <details v-if="relatedPeople.length || relatedProjects.length || relatedEvents.length" class="module-help"><summary>关联资料</summary>
         <template v-if="relatedPeople.length"><h3>关联人物</h3><div class="links"><button v-for="related in relatedPeople" :key="related.id" @click="navigate('people', related.id)">{{ related.name }}</button></div></template>
         <template v-if="relatedProjects.length"><h3>关联项目</h3><div class="links"><button v-for="related in relatedProjects" :key="related.id" @click="navigate('projects', related.id)">{{ related.name }}</button></div></template>
         <template v-if="relatedEvents.length"><h3>已收录动态</h3><div class="links"><button v-for="related in relatedEvents" :key="related.id" @click="navigate('events', related.id)">{{ related.occurredOn ?? '日期待核实' }} · {{ related.title }}</button></div></template>
+        </details>
         <template v-if="person || project"><h3>公开主页</h3><p><a :href="(person ?? project)!.url" target="_blank" rel="noopener noreferrer">{{ (person ?? project)!.url }}</a></p><p v-for="account in person?.accounts ?? []" :key="account.url"><a :href="account.url" target="_blank" rel="noopener noreferrer">{{ account.url }}</a></p></template>
         <template v-if="sources.length"><h3>来源与发现渠道</h3><div v-for="source in sources" :key="source.id" class="source"><strong>{{ source.title }}</strong><p>{{ sourceRole(source) }} · {{ source.kind === 'original' ? '原始来源' : '转载' }} · {{ source.firstParty ? '一手资料' : '第三方资料' }} · {{ source.platform }} · 作者 {{ source.author ?? '未知' }}</p><p>页面发布 {{ source.publishedOn ?? '未知' }} · 采集 {{ source.collectedAt }}</p><p v-for="publication in source.publications?.filter(entry => !event || event.sources.some(ref => ref.sourceId === source.id && ref.publicationId === entry.id))" :key="publication.id">进展发布 {{ publication.publishedOn }} · {{ publication.title }}</p><p>读取范围：{{ source.scope }}</p><p><a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.url }}</a></p><p v-for="url in source.discoveryUrls" :key="url">发现链接：<a :href="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></p><p v-if="source.originalSourceId">原始来源：<a v-if="catalog.sources.find(s => s.id === source.originalSourceId)" :href="catalog.sources.find(s => s.id === source.originalSourceId)!.url" target="_blank" rel="noopener noreferrer">{{ sourceTitle(source.originalSourceId) }}</a></p></div></template>
         <p class="observed">首次发现 {{ item.firstSeenAt }} · 最近观察 {{ item.lastSeenAt }} · 整理 {{ item.reviewedOn }}</p>
