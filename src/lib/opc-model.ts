@@ -10,6 +10,7 @@ export interface OpcSource {
   platform: string;
   author: string | null;
   publishedOn: string | null;
+  publications?: { id: string; title: string; publishedOn: string }[];
   collectedAt: string;
   kind: 'original' | 'repost';
   originalSourceId: string | null;
@@ -57,7 +58,7 @@ export interface OpcEvent extends OpcObserved {
   personIds: string[];
   projectIds: string[];
   assessments: { projectId: string; assessmentId: string }[];
-  sources: { sourceId: string; role: 'discovery' | 'evidence' | 'both' }[];
+  sources: { sourceId: string; role: 'discovery' | 'evidence' | 'both'; publicationId?: string }[];
   fact: string;
   metrics: OpcMetric[];
 }

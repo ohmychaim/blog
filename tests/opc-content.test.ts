@@ -38,6 +38,33 @@ describe('OPC content validation', () => {
   it.each(cases)('rejects %s with a field location', (_name, mutate) => {
     const { snapshot } = opcFixture(); mutate(snapshot); expect(() => validateOpcSnapshot(snapshot)).toThrow(/data\/opc\.json/);
   });
+  it('keeps distinct dated updates on one source page and checks the referenced publication', () => {
+    const { snapshot, content } = opcFixture();
+    snapshot.sources[0].publishedOn = null;
+    snapshot.sources[0].publications = [
+      { id: 'first', title: '首次发布', publishedOn: '2026-01-03' },
+      { id: 'second', title: '后续更新', publishedOn: '2026-01-04' },
+    ];
+    snapshot.events[0].sources[0].publicationId = 'first';
+    snapshot.events.push({ ...structuredClone(snapshot.events[0]), id: 'second-event', occurredOn: '2026-01-04', sources: [{ sourceId: 'source', role: 'both', publicationId: 'second' }] });
+    content.events['second-event'] = { ...content.events.event, title: '后续更新' };
+    expect(buildOpcCatalog(snapshot, content).events.map(event => event.occurredOn)).toEqual(['2026-01-03', '2026-01-04']);
+    const wrongEntry = structuredClone(snapshot);
+    wrongEntry.events[1].sources[0].publicationId = 'first';
+    expect(() => validateOpcSnapshot(wrongEntry)).toThrow(/dateBasis/);
+    wrongEntry.events[1].sources[0].publicationId = 'missing';
+    expect(() => validateOpcSnapshot(wrongEntry)).toThrow(/publicationId/);
+    const duplicate = structuredClone(snapshot);
+    duplicate.sources[0].publications!.push({ ...duplicate.sources[0].publications![0] });
+    expect(() => validateOpcSnapshot(duplicate)).toThrow(/publications.id/);
+    const future = structuredClone(snapshot);
+    future.sources[0].publications![1].publishedOn = '2026-02-02';
+    expect(() => validateOpcSnapshot(future)).toThrow(/after source collection/);
+    const relinked = structuredClone(snapshot);
+    relinked.sources[0].publications!.push({ id: 'replacement', title: '同日另一条', publishedOn: '2026-01-03' });
+    relinked.events[0].sources[0].publicationId = 'replacement';
+    expect(() => compareOpcSnapshots(snapshot, relinked)).toThrow(/historical source publication/);
+  });
   it('rejects malformed unknown inputs and absent Chinese content with useful paths', () => {
     for (const input of [null, [], 1, {}, { schemaVersion: 1 }]) expect(() => validateOpcSnapshot(input)).toThrow(/data\/opc\.json/);
     const { snapshot, content } = opcFixture(); delete content.events.event;

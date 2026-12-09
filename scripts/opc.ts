@@ -84,6 +84,16 @@ export function validateOpcSnapshot(input: unknown): OpcSnapshot {
     const t = timestamp(a.collectedAt, `${q}.collectedAt`); if (Date.parse(t) > Date.parse(collectedAt)) fail(`${q}.collectedAt`, 'after snapshot collection');
     const sourceDay = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
     if (a.publishedOn !== null && (a.publishedOn as string) > sourceDay) fail(`${q}.publishedOn`, 'after source collection');
+    if (a.publications !== undefined) {
+      const publications = arr(a.publications, `${q}.publications`).map((value, index) => {
+        const path = `${q}.publications[${index}]`, publication = obj(value, path);
+        const publishedOn = day(publication.publishedOn, `${path}.publishedOn`);
+        if (publishedOn > sourceDay) fail(`${path}.publishedOn`, 'after source collection');
+        str(publication.title, `${path}.title`);
+        return id(publication.id, `${path}.id`);
+      });
+      unique(publications, `${q}.publications.id`);
+    }
     one(a.kind, ['original', 'repost'], `${q}.kind`); if (a.originalSourceId !== null) id(a.originalSourceId, `${q}.originalSourceId`);
     if (typeof a.firstParty !== 'boolean') fail(`${q}.firstParty`, 'expected a boolean'); str(a.scope, `${q}.scope`);
     if (a.kind === 'original' && a.originalSourceId !== null) fail(`${q}.originalSourceId`, 'original cannot reference another original');
@@ -112,8 +122,24 @@ export function validateOpcSnapshot(input: unknown): OpcSnapshot {
     ref(ids(a.personIds, `${q}.personIds`), personIds, `${q}.personIds`); const eventProjects = ids(a.projectIds, `${q}.projectIds`); ref(eventProjects, projectIds, `${q}.projectIds`);
     const pairs: string[] = []; for (const [j, v] of arr(a.assessments, `${q}.assessments`).entries()) { const r = `${q}.assessments[${j}]`, b = obj(v, r), projectId = id(b.projectId, `${r}.projectId`), assessmentId = id(b.assessmentId, `${r}.assessmentId`); const project = projects.find(x => x.id === projectId), assessment = project?.assessments.find(x => x.id === assessmentId); if (!eventProjects.includes(projectId) || !assessment) fail(r, 'unknown project assessment'); if (occurred !== null && assessment.asOf > occurred) fail(r, 'assessment applies after event'); pairs.push(projectId); } unique(pairs, `${q}.assessments`);
     if (eventProjects.some(id => !pairs.includes(id))) fail(`${q}.assessments`, 'each project requires its historical assessment');
-    const sourceRoles: string[] = [], evidenceIds: string[] = []; for (const [j, v] of arr(a.sources, `${q}.sources`).entries()) { const r = `${q}.sources[${j}]`, b = obj(v, r), sourceId = id(b.sourceId, `${r}.sourceId`); ref([sourceId], sourceIds, r); const role = one(b.role, ['discovery', 'evidence', 'both'], `${r}.role`); if (role !== 'discovery') evidenceIds.push(sourceId); sourceRoles.push(sourceId); } unique(sourceRoles, `${q}.sources`); if (!evidenceIds.length) fail(`${q}.sources`, 'requires evidence');
-    if (a.dateBasis === 'published' && !evidenceIds.some(id => sources.some(source => source.id === id && source.kind === 'original' && source.publishedOn === occurred))) fail(`${q}.dateBasis`, 'published date requires matching original evidence');
+    const sourceRoles: string[] = [], evidenceIds: string[] = [], publicationDates: string[] = [];
+    for (const [j, v] of arr(a.sources, `${q}.sources`).entries()) {
+      const r = `${q}.sources[${j}]`, b = obj(v, r), sourceId = id(b.sourceId, `${r}.sourceId`);
+      ref([sourceId], sourceIds, r);
+      const source = sources.find(source => source.id === sourceId)!;
+      const role = one(b.role, ['discovery', 'evidence', 'both'], `${r}.role`);
+      const publication = b.publicationId === undefined ? undefined : source.publications?.find(entry => entry.id === id(b.publicationId, `${r}.publicationId`));
+      if (b.publicationId !== undefined && !publication) fail(`${r}.publicationId`, 'unknown source publication');
+      if (role !== 'discovery') {
+        evidenceIds.push(sourceId);
+        const publishedOn = publication?.publishedOn ?? source.publishedOn;
+        if (source.kind === 'original' && publishedOn !== null) publicationDates.push(publishedOn);
+      }
+      sourceRoles.push(sourceId);
+    }
+    unique(sourceRoles, `${q}.sources`);
+    if (!evidenceIds.length) fail(`${q}.sources`, 'requires evidence');
+    if (a.dateBasis === 'published' && !publicationDates.includes(occurred!)) fail(`${q}.dateBasis`, 'published date requires matching original evidence');
     str(a.fact, `${q}.fact`); for (const [j, v] of arr(a.metrics, `${q}.metrics`).entries()) {
       const r = `${q}.metrics[${j}]`, b = obj(v, r); one(b.type, ['revenue', 'profit', 'mrr', 'arr', 'gmv', 'users', 'funding'], `${r}.type`);
       const number = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && x >= 0;
@@ -174,6 +200,7 @@ export function compareOpcSnapshots(previous: OpcSnapshot, next: OpcSnapshot): O
     const replacement = current.events.find(x => x.id === event.id)!;
     const oldSources = new Set(event.sources.map(x => x.sourceId));
     for (const source of event.sources) if (!replacement.sources.some(x => x.sourceId === source.sourceId)) fail(`data/opc.json.events.${event.id}.sources`, `cannot delete ${source.sourceId}`);
+    for (const source of event.sources) if (source.publicationId !== replacement.sources.find(x => x.sourceId === source.sourceId)?.publicationId) fail(`data/opc.json.events.${event.id}.sources`, 'cannot replace historical source publication');
     for (const link of event.assessments) if (!replacement.assessments.some(x => x.projectId === link.projectId && x.assessmentId === link.assessmentId)) fail(`data/opc.json.events.${event.id}.assessments`, `cannot overwrite historical assessment for ${link.projectId}`);
     for (const source of replacement.sources) if (!oldSources.has(source.sourceId)) result.eventSources.push({ eventId: event.id, sourceId: source.sourceId });
   }
