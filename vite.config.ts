@@ -4,12 +4,14 @@ import { resolve } from 'node:path';
 import { buildCollection } from './scripts/content';
 import { buildSkills } from './scripts/skills';
 import { buildTrends } from './scripts/trends';
+import { buildOpc } from './scripts/opc';
 
 function collectionData(): Plugin {
   const loaders: Record<string, () => Promise<unknown>> = {
     'virtual:collection': buildCollection,
     'virtual:skills': buildSkills,
     'virtual:trends': buildTrends,
+    'virtual:opc': buildOpc,
   };
   return {
     name: 'collection-data',

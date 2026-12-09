@@ -11,3 +11,7 @@ declare module "virtual:trends" {
   const data: import("./lib/trends").TrendCatalog;
   export default data;
 }
+declare module "virtual:opc" {
+  const data: import("./lib/opc-model").OpcCatalog;
+  export default data;
+}

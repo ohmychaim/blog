@@ -3,6 +3,9 @@ import { computed, nextTick, onBeforeUnmount, onMounted, shallowRef } from 'vue'
 import data from 'virtual:collection';
 import skills from 'virtual:skills';
 import trends from 'virtual:trends';
+import opc from 'virtual:opc';
+import type { OpcView } from './lib/opc-model';
+import { opcHash, parseOpcView } from './lib/opc';
 import type { TrendView } from './lib/trends';
 import type { Project } from './lib/model';
 import { collectionStats, useBrowse } from './lib/browse';
@@ -13,6 +16,7 @@ import ProjectDetail from './components/ProjectDetail.vue';
 import ShelfIcon from './components/ShelfIcon.vue';
 import SkillLibrary from './components/SkillLibrary.vue';
 import OpenSourceTrends from './components/OpenSourceTrends.vue';
+import OpcRadar from './components/OpcRadar.vue';
 
 const { state, matches, pageItems, pageCount, hasFilters, reset, goToPage } = useBrowse(data.projects);
 const stats = collectionStats(data.projects);
@@ -33,21 +37,29 @@ const skillCategoryCounts = new Map<string, number>();
 for (const skill of skills.skills) skillCategoryCounts.set(skill.category, (skillCategoryCounts.get(skill.category) ?? 0) + 1);
 const skillCategories = [...skillCategoryCounts].map(([name, count]) => ({ name, count, color: skillCategoryColors[name] ?? '#8b9ec2' }));
 const selected = shallowRef<Project | null>(null);
-type Module = 'stars' | 'skills' | 'trends';
+type Module = 'stars' | 'skills' | 'trends' | 'opc';
 const activeModule = shallowRef<Module>('stars');
 const trendView = shallowRef<TrendView>('growth');
+const opcView = shallowRef<OpcView>('events');
+const sidebarCollapsed = shallowRef(false);
+function selectOpcView(view: OpcView) {
+  opcView.value = view;
+  window.location.hash = opcHash(view);
+}
 const collectedRepositories = new Set(data.projects.filter(project => project.starred).map(project => project.fullName.toLowerCase()));
 const moduleMeta = {
   stars: { name: '开源收藏', url: sourceUrl, source: 'GitHub Stars' },
-  skills: { name: '我的 Skills', url: skills.repositoryUrl, source: 'Skills 仓库（需权限）' },
-  trends: { name: '开源趋势', url: 'https://trendshift.io/monthly', source: 'Trendshift' },
+  skills: { name: '技能手册', url: skills.repositoryUrl, source: 'Skills 仓库（需权限）' },
+  trends: { name: '开源风向', url: 'https://trendshift.io/monthly', source: 'Trendshift' },
+  opc: { name: '一人公司', url: null, source: '一人公司 · 人物与项目' },
 };
 const mainElement = shallowRef<HTMLElement | null>(null);
 function syncModule() {
   const hash = window.location.hash.split('?')[0];
-  const next: Module = hash === '#skills' ? 'skills' : hash === '#trends' ? 'trends' : 'stars';
+  const next: Module = hash === '#skills' ? 'skills' : hash === '#trends' ? 'trends' : hash === '#opc' ? 'opc' : 'stars';
   if (next !== activeModule.value) selected.value = null;
   activeModule.value = next;
+  if (next === 'opc') opcView.value = parseOpcView(window.location.hash);
   document.title = next === 'stars' ? '拾星 · Chaim 的开源收藏' : `${moduleMeta[next].name} · 拾星`;
 }
 function selectCategory(category: string) {
@@ -84,11 +96,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <VApp>
+  <VApp :class="{ 'sidebar-collapsed': sidebarCollapsed }">
     <a class="skip-link" href="#main" @click.prevent="mainElement?.focus()">跳到主要内容</a>
-    <CollectionNav :collections="data.collections" :active="state.category" :account="data.account" :total="stats.total" :unfiled="stats.unfiled" :counts="stats.categories" :module="activeModule" :skill-count="skills.skills.length" :skill-categories="skillCategories" :active-skill-category="skillCategory" :trend-month-count="trends.months.length" :trend-view="trendView" @select="selectCategory" @select-skill-category="skillCategory = $event" @select-trend-view="trendView = $event" />
+    <CollectionNav v-model:collapsed="sidebarCollapsed" :collections="data.collections" :active="state.category" :account="data.account" :total="stats.total" :unfiled="stats.unfiled" :counts="stats.categories" :module="activeModule" :skill-count="skills.skills.length" :skill-categories="skillCategories" :active-skill-category="skillCategory" :trend-month-count="trends.months.length" :trend-view="trendView" :opc-view="opcView" @select="selectCategory" @select-skill-category="skillCategory = $event" @select-trend-view="trendView = $event" @select-opc-view="selectOpcView" />
     <div class="workspace">
-      <header class="topbar"><div class="breadcrumb"><span>我的空间</span><span aria-hidden="true">/</span><span>{{ moduleMeta[activeModule].name }}</span></div><a class="external" :href="moduleMeta[activeModule].url" target="_blank" rel="noopener noreferrer">{{ moduleMeta[activeModule].source }} <ShelfIcon name="arrow" /></a></header>
+      <header class="topbar"><div class="breadcrumb"><span>我的空间</span><span aria-hidden="true">/</span><span>{{ moduleMeta[activeModule].name }}</span></div><a v-if="moduleMeta[activeModule].url" class="external" :href="moduleMeta[activeModule].url || undefined" target="_blank" rel="noopener noreferrer">{{ moduleMeta[activeModule].source }} <ShelfIcon name="arrow" /></a><span v-else class="module-meta">{{ moduleMeta[activeModule].source }}</span></header>
       <main id="main" ref="mainElement" class="main" tabindex="-1">
         <div v-show="activeModule === 'stars'">
         <header class="module-header"><h1>开源收藏</h1><span class="module-meta">{{ stats.total.toLocaleString('en-US') }} 个项目 · {{ stats.filed }} 已整理 · {{ stats.using }} 正在使用</span></header>
@@ -101,6 +113,7 @@ onBeforeUnmount(() => {
         </div>
         <SkillLibrary v-show="activeModule === 'skills'" v-model:category="skillCategory" :categories="skillCategories" :catalog="skills" :active="activeModule === 'skills'" />
         <OpenSourceTrends v-show="activeModule === 'trends'" v-model:view="trendView" :catalog="trends" :active="activeModule === 'trends'" :collected="collectedRepositories" />
+        <OpcRadar v-show="activeModule === 'opc'" :view="opcView" :catalog="opc" :active="activeModule === 'opc'" @update:view="selectOpcView" />
       </main>
     </div>
     <ProjectDetail :project="selected" :collections="data.collections" @close="selected = null" @closed="restoreFocus" />

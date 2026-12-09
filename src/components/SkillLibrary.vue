@@ -59,7 +59,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown));
 <template>
   <section class="skill-library" aria-labelledby="skills-heading">
     <header class="module-header">
-      <h1 id="skills-heading">我的 Skills</h1><span class="module-meta">{{ catalog.skills.length }} 个技能 · {{ categories.length }} 个分类</span>
+      <h1 id="skills-heading">技能手册</h1><span class="module-meta">{{ catalog.skills.length }} 个技能 · {{ categories.length }} 个分类</span>
       <details class="module-help"><summary>使用说明</summary><div class="module-help-content"><p>按用途查找技能，在详情中查看场景、调用方式和依赖。多数技能需明确点名，本地文档读取可自动匹配。介绍依据源文档整理，不代表运行实测；示例不会在此页面执行。</p></div></details>
     </header>
     <div class="search-row">

@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "windowStart": "2026-11-10",
+  "windowEnd": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "collectedAt": "2026-12-09T01:43:51.318Z",
+  "channels": [
+    {
+      "name": "公开检索",
+      "urls": [
+        "https://www.google.com/search?q=solopreneur%20%22November%202026%22%20launch%20revenue",
+        "https://www.google.com/search?q=%E4%B8%80%E4%BA%BA%E5%85%AC%E5%8F%B8%20%E7%8B%AC%E7%AB%8B%E5%88%9B%E4%BD%9C%E8%80%85%202026%2011%20%E6%9C%88%20%E9%A1%B9%E7%9B%AE"
+      ],
+      "coverage": "通过中英文搜索发现线索，搜索摘要和 AI 概览不作为事实依据。"
+    },
+    {
+      "name": "创作者与项目一手资料",
+      "urls": [
+        "https://pmillerd.com/lifestyle-business/",
+        "https://marclou.com/",
+        "https://www.designjoy.co/"
+      ],
+      "coverage": "核实作者官网、产品主页与本人署名文章，包含软件、知识产品、设计服务和企业培训。"
+    },
+    {
+      "name": "中文社区活动",
+      "urls": [
+        "https://jracademy.ai/events/6adf13c703f9f9e30beea96b"
+      ],
+      "coverage": "搜索发现 OPC 项目分享活动，访问原页遇到人机验证，未读取正文、未据摘要收录人物或项目。"
+    },
+    {
+      "name": "Hacker News 发现尝试",
+      "urls": [
+        "https://www.google.com/search?q=site%3Anews.ycombinator.com%20%22solo%22%20%222026%22%20%22Dec%22"
+      ],
+      "coverage": "检索公开社区索引，本轮未获得足够支持新项目关联的社区原始材料，未据摘要增加记录。"
+    }
+  ],
+  "limitations": [
+    "首批是少量定向观察，不是完整 OPC 名单或热度排名；原始线索数量未做完整计数。",
+    "中文搜索已尝试，但活动原页受限，本轮可核实人物来自英文一手资料；小红书、公众号、即刻和登录后的社交内容未覆盖。",
+    "官网归档中的 X 内容按本人署名自述引用，没有单独核验 X 原帖、支付流水或运营人数。",
+    "Designjoy 无发布日期，单列日期待核实；未据搜索发现时间认定其为最近上线。",
+    "人物简介页与具体经营复盘可能更新不同步，收入以对应事件原文为准；没有把营销演示数据当作真实营收。"
+  ],
+  "rawLeadCount": null,
+  "baseline": true,
+  "changes": {
+    "people": [],
+    "projects": [],
+    "events": [],
+    "eventSources": []
+  },
+  "people": [
+    {
+      "id": "paul-millerd",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "name": "Paul Millerd",
+      "url": "https://pmillerd.com/about/",
+      "aliases": [],
+      "accounts": [],
+      "sourceIds": [
+        "paul-about",
+        "paul-lifestyle-review"
+      ]
+    },
+    {
+      "id": "marc-lou",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "name": "Marc Lou",
+      "url": "https://marclou.com/",
+      "aliases": [
+        "marclou"
+      ],
+      "accounts": [
+        {
+          "url": "https://x.com/marclou",
+          "sourceIds": [
+            "marc-home"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "marc-home"
+      ]
+    },
+    {
+      "id": "brett-designjoy",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "name": "Brett",
+      "url": "https://x.com/BrettFromDJ",
+      "aliases": [
+        "BrettFromDJ"
+      ],
+      "accounts": [],
+      "sourceIds": [
+        "designjoy-site"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "pathless-path",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "name": "The Pathless Path",
+      "url": "https://pathlesspath.com/",
+      "operators": [
+        {
+          "personId": "paul-millerd",
+          "role": "作者与出版经营者",
+          "sourceIds": [
+            "paul-about",
+            "paul-lifestyle-review"
+          ]
+        }
+      ],
+      "industry": "内容与知识产品",
+      "stage": "在售",
+      "businessModel": "图书、电子书、有声书与版权授权；不同版本分别销售。",
+      "sourceIds": [
+        "pathless-site",
+        "paul-lifestyle-review"
+      ],
+      "assessments": [
+        {
+          "id": "pathless-solo-20261205",
+          "status": "self-reported-solo",
+          "asOf": "2026-12-05",
+          "checkedOn": "2026-12-09",
+          "evidenceOn": "2026-12-05",
+          "sourceIds": [
+            "paul-lifestyle-review"
+          ],
+          "note": "本人以 Solo Lifestyle Business 回顾包括书籍在内的经营组合，并说明使用承包商、印刷和发行支持；按单人主导经营收录，不等同全链条无协作。"
+        }
+      ]
+    },
+    {
+      "id": "strategyu",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "name": "StrategyU",
+      "url": "https://strategyu.co/",
+      "operators": [
+        {
+          "personId": "paul-millerd",
+          "role": "创始人、课程作者与培训者",
+          "sourceIds": [
+            "strategy-team",
+            "paul-about"
+          ]
+        }
+      ],
+      "industry": "专业服务",
+      "stage": "课程与企业培训在售",
+      "businessModel": "自学课程一次性销售，企业远程或现场培训按项目报价。",
+      "sourceIds": [
+        "strategy-site",
+        "strategy-team",
+        "paul-lifestyle-review"
+      ],
+      "assessments": [
+        {
+          "id": "strategy-candidate-20261205",
+          "status": "candidate",
+          "asOf": "2026-12-05",
+          "checkedOn": "2026-12-09",
+          "evidenceOn": "2026-12-05",
+          "sourceIds": [
+            "paul-lifestyle-review",
+            "strategy-team"
+          ],
+          "note": "本人主导课程与工作坊，并提及可聘用自由咨询顾问交付现场培训；团队页不能独立证明运营人数，按候选保留。"
+        }
+      ]
+    },
+    {
+      "id": "shipfast",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "name": "ShipFast",
+      "url": "https://shipfa.st/",
+      "operators": [
+        {
+          "personId": "marc-lou",
+          "role": "创建者与运营者",
+          "sourceIds": [
+            "marc-home",
+            "shipfast-site"
+          ]
+        }
+      ],
+      "industry": "软件与开发工具",
+      "stage": "在售",
+      "businessModel": "Next.js 启动模板一次性购买，可用于多个项目，提供后续更新。",
+      "sourceIds": [
+        "shipfast-site",
+        "marc-home"
+      ],
+      "assessments": [
+        {
+          "id": "shipfast-solo-20261130",
+          "status": "self-reported-solo",
+          "asOf": "2026-11-30",
+          "checkedOn": "2026-12-09",
+          "evidenceOn": null,
+          "sourceIds": [
+            "marc-home"
+          ],
+          "note": "本人主页当前回溯自述自 2021 年起 solo、零雇员，且明确关联 ShipFast；作为对该时期的本人自述引用，未独立审计，也不把收入下降解读为已停运。"
+        }
+      ]
+    },
+    {
+      "id": "designjoy",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "name": "Designjoy",
+      "url": "https://www.designjoy.co/",
+      "operators": [
+        {
+          "personId": "brett-designjoy",
+          "role": "设计师与运营者",
+          "sourceIds": [
+            "designjoy-site"
+          ]
+        }
+      ],
+      "industry": "设计创作",
+      "stage": "开放订阅",
+      "businessModel": "固定月费设计订阅，按队列逐项交付，可暂停或取消。",
+      "sourceIds": [
+        "designjoy-site"
+      ],
+      "assessments": [
+        {
+          "id": "designjoy-solo-20261209",
+          "status": "self-reported-solo",
+          "asOf": "2026-12-09",
+          "checkedOn": "2026-12-09",
+          "evidenceOn": null,
+          "sourceIds": [
+            "designjoy-site"
+          ],
+          "note": "官网明确称完全由 Brett 运营、不雇用额外设计师或外包设计。属于截至查阅日的官方自述，页面发布日期未知。"
+        }
+      ]
+    },
+    {
+      "id": "mailcheap",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "name": "MailCheap",
+      "url": "https://mailcheap.ai/",
+      "operators": [
+        {
+          "personId": "marc-lou",
+          "role": "创建者与运营者",
+          "sourceIds": [
+            "marc-home",
+            "mailcheap-site"
+          ]
+        }
+      ],
+      "industry": "软件与开发工具",
+      "stage": "在运营",
+      "businessModel": "按每月发送邮件量分档订阅，而非按订阅者数量收费；提供自托管入口。",
+      "sourceIds": [
+        "mailcheap-site",
+        "marc-home"
+      ],
+      "assessments": [
+        {
+          "id": "mailcheap-solo-20261208",
+          "status": "self-reported-solo",
+          "asOf": "2026-12-08",
+          "checkedOn": "2026-12-09",
+          "evidenceOn": null,
+          "sourceIds": [
+            "marc-home",
+            "mailcheap-site"
+          ],
+          "note": "本人主页回溯自述自 2021 年起单人经营且列出该项目，产品页说明由 Marc 创建；邮件基础设施使用外部服务，属于工具支持而非人数证据。"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "paul-lifestyle-review-20261205",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "type": "review",
+      "occurredOn": "2026-12-05",
+      "dateBasis": "published",
+      "personIds": [
+        "paul-millerd"
+      ],
+      "projectIds": [
+        "pathless-path",
+        "strategyu"
+      ],
+      "assessments": [
+        {
+          "projectId": "pathless-path",
+          "assessmentId": "pathless-solo-20261205"
+        },
+        {
+          "projectId": "strategyu",
+          "assessmentId": "strategy-candidate-20261205"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "paul-lifestyle-review",
+          "role": "both"
+        }
+      ],
+      "fact": "Paul Millerd 回顾 9.5 年生活方式经营，讨论书籍、咨询课程与工作坊的组合、定价及时间约束。其收入与利润数字涉及整个经营组合，不能全部归给某本书或某门课程。",
+      "metrics": []
+    },
+    {
+      "id": "shipfast-november-revenue-20261130",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "type": "revenue",
+      "occurredOn": "2026-11-30",
+      "dateBasis": "published",
+      "personIds": [
+        "marc-lou"
+      ],
+      "projectIds": [
+        "shipfast"
+      ],
+      "assessments": [
+        {
+          "projectId": "shipfast",
+          "assessmentId": "shipfast-solo-20261130"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "marc-nov-revenue",
+          "role": "both"
+        }
+      ],
+      "fact": "Marc Lou 在 11 月收入复盘中列示 ShipFast 收入为 $548；其 $105,143 为全部列示业务合计，不是 ShipFast 单项目收入。",
+      "metrics": [
+        {
+          "type": "revenue",
+          "value": 548,
+          "currency": "$（原文未注明币种）",
+          "period": "2026 年 11 月，按作者 11 月 30 日披露口径",
+          "basis": "self-reported",
+          "sourceIds": [
+            "marc-nov-revenue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shipfast-ai-reflection-20261201",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "type": "discussion",
+      "occurredOn": "2026-12-01",
+      "dateBasis": "published",
+      "personIds": [
+        "marc-lou"
+      ],
+      "projectIds": [
+        "shipfast"
+      ],
+      "assessments": [
+        {
+          "projectId": "shipfast",
+          "assessmentId": "shipfast-solo-20261130"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "marc-shipfast-ai",
+          "role": "both"
+        }
+      ],
+      "fact": "Marc Lou 撤回“AI 杀死 ShipFast”的归因，认为竞争者转向 AI-agent-first 而自己未及时调整；这是作者对经营变化的判断，不是已发布新版的公告。",
+      "metrics": []
+    },
+    {
+      "id": "designjoy-operating-note",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "type": "discussion",
+      "occurredOn": null,
+      "dateBasis": "unknown",
+      "personIds": [
+        "brett-designjoy"
+      ],
+      "projectIds": [
+        "designjoy"
+      ],
+      "assessments": [
+        {
+          "projectId": "designjoy",
+          "assessmentId": "designjoy-solo-20261209"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "designjoy-site",
+          "role": "both"
+        }
+      ],
+      "fact": "Designjoy 官网介绍由 Brett 全部运营的设计订阅服务，并声明不外包设计。页面没有发布日期；仅作为运营方式线索，不认定为本期发布或更新事件。",
+      "metrics": []
+    },
+    {
+      "id": "mailcheap-milestone-20261208",
+      "firstSeenAt": "2026-12-09T01:43:51.318Z",
+      "lastSeenAt": "2026-12-09T01:43:51.318Z",
+      "type": "review",
+      "occurredOn": "2026-12-08",
+      "dateBasis": "published",
+      "personIds": [
+        "marc-lou"
+      ],
+      "projectIds": [
+        "mailcheap"
+      ],
+      "assessments": [
+        {
+          "projectId": "mailcheap",
+          "assessmentId": "mailcheap-solo-20261208"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "marc-mailcheap-milestone",
+          "role": "both"
+        }
+      ],
+      "fact": "Marc Lou 披露 MailCheap 上线约两个月累计发送超过一百万封邮件，并澄清不是一天发送一百万封；同时自报两个月收入 $7,773。",
+      "metrics": [
+        {
+          "type": "revenue",
+          "value": 7773,
+          "currency": "$（原文未注明币种）",
+          "period": "上线约两个月，截至 2026-12-08；起始日未明确",
+          "basis": "self-reported",
+          "sourceIds": [
+            "marc-mailcheap-milestone"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "paul-lifestyle-review",
+      "title": "The Underrated Magic of a Solo Lifestyle Business",
+      "url": "https://pmillerd.com/lifestyle-business/",
+      "discoveryUrls": [
+        "https://www.google.com/search?q=solopreneur%20%22November%202026%22%20launch%20revenue"
+      ],
+      "platform": "pmillerd.com",
+      "author": "Paul Millerd",
+      "publishedOn": "2026-12-05",
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "阅读整篇正文、发布日期与收入表；数字为本人自报，未核验支付流水。"
+    },
+    {
+      "id": "paul-about",
+      "title": "Paul Millerd 个人介绍",
+      "url": "https://pmillerd.com/about/",
+      "discoveryUrls": [
+        "https://pmillerd.com/lifestyle-business/"
+      ],
+      "platform": "pmillerd.com",
+      "author": "Paul Millerd",
+      "publishedOn": null,
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取公开职业简介及本人关联的书籍、StrategyU 官网；页面未提供发布日期。"
+    },
+    {
+      "id": "pathless-site",
+      "title": "The Pathless Path 官方书籍页",
+      "url": "https://pathlesspath.com/",
+      "discoveryUrls": [
+        "https://pmillerd.com/about/"
+      ],
+      "platform": "pathlesspath.com",
+      "author": "Paul Millerd",
+      "publishedOn": null,
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取书籍介绍、购买形式与作者信息；页面动态销量不用于收入推算。"
+    },
+    {
+      "id": "strategy-site",
+      "title": "StrategyU 课程与工作坊",
+      "url": "https://strategyu.co/",
+      "discoveryUrls": [
+        "https://pmillerd.com/about/"
+      ],
+      "platform": "strategyu.co",
+      "author": "StrategyU",
+      "publishedOn": null,
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取首页课程、企业工作坊与收费方式；没有试用课程。"
+    },
+    {
+      "id": "strategy-team",
+      "title": "StrategyU 团队介绍",
+      "url": "https://strategyu.co/team/",
+      "discoveryUrls": [
+        "https://strategyu.co/"
+      ],
+      "platform": "strategyu.co",
+      "author": "StrategyU",
+      "publishedOn": null,
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "团队页列出 Paul Millerd 的创始人身份；单独列一个人不能证明只有一人运营。"
+    },
+    {
+      "id": "marc-home",
+      "title": "Marc Lou 的项目与运营自述",
+      "url": "https://marclou.com/",
+      "discoveryUrls": [
+        "https://marclou.com/tweets/i-was-wrong-about-ai-killing-shipfast"
+      ],
+      "platform": "marclou.com",
+      "author": "Marc Lou",
+      "publishedOn": null,
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取本人声明 All solo since 2021: 0 employees, 0 investors，以及项目官网互链；不核验利润率。"
+    },
+    {
+      "id": "marc-shipfast-ai",
+      "title": "I was wrong about AI killing ShipFast",
+      "url": "https://marclou.com/tweets/i-was-wrong-about-ai-killing-shipfast",
+      "discoveryUrls": [
+        "https://www.google.com/search?q=site%3Amarclou.com%202026%20November"
+      ],
+      "platform": "marclou.com",
+      "author": "Marc Lou",
+      "publishedOn": "2026-12-01",
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取本人官网归档的正文、署名与日期；未单独读取 X 原帖，也未核验被引述第三方收入。"
+    },
+    {
+      "id": "marc-nov-revenue",
+      "title": "I made $105,143 in November 2026",
+      "url": "https://marclou.com/tweets/i-made-105-143-in-november-2026",
+      "discoveryUrls": [
+        "https://marclou.com/tweets/i-was-wrong-about-ai-killing-shipfast"
+      ],
+      "platform": "marclou.com",
+      "author": "Marc Lou",
+      "publishedOn": "2026-11-30",
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取本人官网归档正文、项目收入拆分与发布日期；原文使用 $，未明确币种，不视为经审计数据。"
+    },
+    {
+      "id": "shipfast-site",
+      "title": "ShipFast 产品与价格",
+      "url": "https://shipfa.st/",
+      "discoveryUrls": [
+        "https://shipfa.st/?ref=marclou.com"
+      ],
+      "platform": "shipfa.st",
+      "author": "Marc Lou",
+      "publishedOn": null,
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取产品介绍、作者说明与一次性购买条款；页面宣称的效果不代表本次实测。"
+    },
+    {
+      "id": "designjoy-site",
+      "title": "Designjoy 单人设计订阅服务",
+      "url": "https://www.designjoy.co/",
+      "discoveryUrls": [
+        "https://www.google.com/search?q=%22Designjoy%22%20%22November%202026%22"
+      ],
+      "platform": "www.designjoy.co",
+      "author": "Designjoy",
+      "publishedOn": null,
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取官网运营说明、订阅模式及 Brett 账号链接；明确称由 Brett 全部运营且不外包设计，页面无发布日期。"
+    },
+    {
+      "id": "marc-mailcheap-milestone",
+      "title": "MailCheap has sent over 1,000,000 emails and made $7,773",
+      "url": "https://marclou.com/tweets/mailcheap-has-sent-over-1-000-000-emails-and-made-7-773",
+      "discoveryUrls": [
+        "https://marclou.com/"
+      ],
+      "platform": "marclou.com",
+      "author": "Marc Lou",
+      "publishedOn": "2026-12-08",
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取本人官网归档的正文、发布日期及追加澄清：百万封是上线约两个月累计，不是单日发送量。原文 $ 未注明币种。"
+    },
+    {
+      "id": "mailcheap-site",
+      "title": "MailCheap 产品与计费说明",
+      "url": "https://mailcheap.ai/",
+      "discoveryUrls": [
+        "https://mailcheap.ai/?ref=marclou.com"
+      ],
+      "platform": "mailcheap.ai",
+      "author": "Marc Lou",
+      "publishedOn": null,
+      "collectedAt": "2026-12-09T01:43:51.318Z",
+      "kind": "original",
+      "originalSourceId": null,
+      "firstParty": true,
+      "scope": "读取产品首页、Why I built MailCheap 与计费规则；产品演示中的联系人和数据不作为经营事实。"
+    }
+  ]
+}

@@ -63,7 +63,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncMonth));
 <template>
   <section class="trends-library" aria-labelledby="trends-heading">
     <header class="module-header trends-header">
-      <h1 id="trends-heading">开源趋势</h1>
+      <h1 id="trends-heading">开源风向</h1>
       <VSelect id="trend-month" :model-value="monthId" :items="monthOptions" label="月份" aria-label="趋势月份" class="filter-control trend-month" :menu-props="{ contentClass: 'filter-menu', maxHeight: 288 }" :list-props="{ density: 'compact' }" variant="outlined" density="compact" color="primary" rounded="lg" hide-details bg-color="white" @update:model-value="changeMonth" />
       <span class="module-meta">Trendshift 月榜候选 · <span v-if="!month.complete" class="trend-partial">进行中 · 截至 {{ month.through }}</span><span v-else>完整月 · {{ month.days }} 天</span></span>
       <details class="module-help"><summary>数据说明</summary><div class="module-help-content">

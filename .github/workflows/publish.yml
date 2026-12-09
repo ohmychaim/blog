@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run check:content
       - run: npm run typecheck
-      - run: npm run test -- tests/content.test.ts tests/sync.test.ts tests/browse.test.ts tests/skills.test.ts tests/trends.test.ts tests/trend-sync.test.ts
+      - run: npm run test -- tests/content.test.ts tests/sync.test.ts tests/browse.test.ts tests/skills.test.ts tests/trends.test.ts tests/trend-sync.test.ts tests/opc-content.test.ts tests/opc-browse.test.ts
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm run build
