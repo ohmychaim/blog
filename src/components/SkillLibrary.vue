@@ -60,7 +60,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown));
   <section class="skill-library" aria-labelledby="skills-heading">
     <header class="module-header">
       <h1 id="skills-heading">我的 Skills</h1><span class="module-meta">{{ catalog.skills.length }} 个技能 · {{ categories.length }} 个分类</span>
-      <details class="module-help"><summary>使用说明</summary><div class="module-help-content"><p>按用途查找技能，在详情中查看适用场景和调用示例。调用时需要明确指定技能名称；示例仅供参考，不会在此页面执行。</p></div></details>
+      <details class="module-help"><summary>使用说明</summary><div class="module-help-content"><p>按用途查找技能，在详情中查看场景、调用方式和依赖。多数技能需明确点名，本地文档读取可自动匹配。介绍依据源文档整理，不代表运行实测；示例不会在此页面执行。</p></div></details>
     </header>
     <div class="search-row">
       <div class="search"><ShelfIcon name="search" /><input id="skill-search" ref="searchInput" v-model="query" type="search" aria-label="搜索技能" placeholder="搜索技能、用途、场景或笔记…" autocomplete="off"><kbd>/</kbd></div>
@@ -96,10 +96,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown));
             <h3>输入</h3><p class="prose">{{ selected.input }}</p>
             <h3>输出</h3><p class="prose">{{ selected.output }}</p>
             <h3>调用示例</h3><pre class="skill-example">{{ selected.example }}</pre>
-            <h3>前置条件</h3><ul class="prose skill-requirements"><li v-for="requirement in selected.requirements" :key="requirement">{{ requirement }}</li></ul><p v-if="!selected.requirements.length" class="prose">无特殊前置条件。</p>
+            <h3>调用方式与前置条件</h3><ul class="prose skill-requirements"><li v-for="requirement in selected.requirements" :key="requirement">{{ requirement }}</li></ul><p v-if="!selected.requirements.length" class="prose">无特殊前置条件。</p>
             <h3>补充说明</h3><div v-if="selected.notesHtml" class="markdown prose" v-html="selected.notesHtml" /><p v-else class="prose">暂无补充说明。</p>
           </section>
-          <aside class="detail-side"><dl><dt>分类</dt><dd>{{ selected.category }}</dd></dl><div class="section-label">标签</div><div class="tags"><span v-for="item in selected.tags" :key="item" class="tag">{{ item }}</span></div><VBtn class="primary" variant="flat" color="primary" :href="selected.sourceUrl" target="_blank" rel="noopener noreferrer">查看原始文档 <ShelfIcon name="arrow" /></VBtn><p class="editing-note">原始文档位于私有仓库，访问需要仓库权限。调用时请明确指定技能名称。</p></aside>
+          <aside class="detail-side"><dl><dt>分类</dt><dd>{{ selected.category }}</dd></dl><div class="section-label">标签</div><div class="tags"><span v-for="item in selected.tags" :key="item" class="tag">{{ item }}</span></div><VBtn class="primary" variant="flat" color="primary" :href="selected.sourceUrl" target="_blank" rel="noopener noreferrer">查看原始文档 <ShelfIcon name="arrow" /></VBtn><p class="editing-note">原始文档位于私有仓库，访问需要仓库权限。调用方式与依赖请查看前置条件。</p></aside>
         </div></div>
       </div>
     </VDialog>
