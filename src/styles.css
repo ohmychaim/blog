@@ -20,9 +20,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .skip-link { position: fixed; left: 16px; top: -80px; z-index: 3000; background: white; padding: 12px; border-radius: 8px; }
 .skip-link:focus { top: 12px; }
 .sidebar { position: fixed; inset: 0 auto 0 0; width: 210px; background: #eef1f5; border-right: 1px solid var(--line); padding: 24px 14px 16px; display: flex; flex-direction: column; z-index: 2; overflow: hidden; }
-.sidebar-toggle { align-self: flex-start; flex-shrink: 0; width: 32px; height: 32px; margin-top: 12px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--muted); box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent); }
-.sidebar-toggle .v-icon { width: 16px; height: 16px; transform: rotate(90deg); }
-.sidebar-toggle[aria-expanded=false] .v-icon { transform: rotate(-90deg); }
+.sidebar-toggle { align-self: stretch; flex-shrink: 0; height: 40px; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; }
+.sidebar-toggle .v-icon { width: 18px; height: 18px; }
+.sidebar-toggle:hover { background: #e8ede4; }
 .brand { display: flex; align-items: center; gap: 10px; margin: 0 6px 26px; }
 .brand-mark { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; background: var(--accent); color: white; border-radius: 11px; }
 .brand-mark .v-icon { width: 24px; height: 24px; }
@@ -203,7 +203,8 @@ button.tag:hover { background: var(--tint); }
 .sidebar-collapsed .sidebar { width: 64px; padding: 16px 8px; }
 .sidebar-collapsed .workspace { margin-left: 64px; }
 .sidebar-collapsed .brand, .sidebar-collapsed .sidebar-bottom, .sidebar-collapsed .module-toggle > .module-chevron, .sidebar-collapsed .module-toggle > span { display: none; }
-.sidebar-collapsed .sidebar-toggle { margin-top: auto; }
+.sidebar-collapsed .sidebar-toggle { align-self: center; width: 40px; margin-top: auto; }
+.sidebar-collapsed .sidebar-toggle > span { display: none; }
 .sidebar-collapsed .module-nav { flex: 0 0 auto; overflow: visible; border-bottom: 0; }
 .sidebar-collapsed .module-toggle { justify-content: center; min-height: 40px; padding: 10px 4px; }
 @media (max-width: 760px) {

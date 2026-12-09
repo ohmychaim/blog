@@ -49,7 +49,7 @@ function toggleModule(module: typeof props.module, event: MouseEvent) {
       <div class="source"><div class="source-label"><ShelfIcon :name="module === 'trends' ? 'trending' : module === 'opc' ? 'spark' : 'github'" />{{ module === 'trends' ? '来自 Trendshift' : module === 'skills' ? '个人技能仓库' : module === 'opc' ? '一人公司观察' : '来自 GitHub Stars' }}</div><small>{{ module === 'trends' ? trendMonthCount + ' 期月度观察 · 增长与发现' : module === 'skills' ? skillCount + ' 个技能 · 用途与场景' : module === 'opc' ? '公开资料 · 低频整理' : account + ' · ' + total + ' 个收录项目' }}</small></div>
       <div class="profile"><span class="avatar">C</span><div><strong>Chaim</strong><small>保持好奇，慢慢积累。</small></div><a :href="'https://github.com/' + account" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 个人主页"><ShelfIcon name="arrow" /></a></div>
     </div>
-    <button class="sidebar-toggle" type="button" :aria-label="collapsed ? '展开侧栏' : '收起侧栏'" :title="collapsed ? '展开侧栏' : '收起侧栏'" :aria-expanded="!collapsed" aria-controls="sidebar-modules" @click="collapsed = !collapsed"><ShelfIcon name="chevron" /></button>
+    <button class="sidebar-toggle" type="button" :aria-label="collapsed ? '展开导航' : '收起导航'" :title="collapsed ? '展开导航' : undefined" :aria-expanded="!collapsed" aria-controls="sidebar-modules" @click="collapsed = !collapsed"><ShelfIcon :name="collapsed ? 'expand' : 'collapse'" /><span>收起导航</span></button>
   </aside>
 </template>
 
