@@ -46,9 +46,11 @@ function toggleModule(module: typeof props.module, event: MouseEvent) {
     </div>
     </nav>
     <div class="sidebar-bottom">
-      <div class="source"><div class="source-label"><ShelfIcon :name="module === 'trends' ? 'trending' : module === 'opc' ? 'spark' : 'github'" />{{ module === 'trends' ? '来自 Trendshift' : module === 'skills' ? '个人技能仓库' : module === 'opc' ? '一人公司观察' : '来自 GitHub Stars' }}</div><small>{{ module === 'trends' ? trendMonthCount + ' 期月度观察 · 增长与发现' : module === 'skills' ? skillCount + ' 个技能 · 用途与场景' : module === 'opc' ? '公开资料 · 低频整理' : account + ' · ' + total + ' 个收录项目' }}</small></div>
+      <ShelfIcon :name="module === 'trends' ? 'trending' : module === 'opc' ? 'spark' : 'github'" />
+      <span>{{ module === 'trends' ? '来自 Trendshift' : module === 'skills' ? '个人技能仓库' : module === 'opc' ? '一人公司观察' : '来自 GitHub Stars' }}</span>
+      <small>{{ module === 'trends' ? trendMonthCount + ' 期月度观察 · 增长与发现' : module === 'skills' ? skillCount + ' 个技能 · 用途与场景' : module === 'opc' ? '公开资料 · 低频整理' : account + ' · ' + total + ' 个项目' }}</small>
     </div>
-    <button class="sidebar-toggle" type="button" :aria-label="collapsed ? '展开导航' : '收起导航'" :title="collapsed ? '展开导航' : undefined" :aria-expanded="!collapsed" aria-controls="sidebar-modules" @click="collapsed = !collapsed"><ShelfIcon :name="collapsed ? 'expand' : 'collapse'" /><span>收起导航</span></button>
+    <button class="nav-button sidebar-toggle" type="button" :aria-label="collapsed ? '展开导航' : '收起导航'" :title="collapsed ? '展开导航' : undefined" :aria-expanded="!collapsed" aria-controls="sidebar-modules" @click="collapsed = !collapsed"><ShelfIcon :name="collapsed ? 'expand' : 'collapse'" /><span>收起导航</span></button>
   </aside>
 </template>
 
