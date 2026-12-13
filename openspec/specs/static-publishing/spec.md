@@ -29,7 +29,7 @@
 
 ### Requirement: 支持手动和可配置定时同步
 
-系统 SHALL 提供 GitHub Actions 手动同步入口和可修改或关闭的定时配置，默认账户为 `enjoychaim`、默认每天一次。同步成功后 SHALL 将生成元数据提交到默认分支，并显式启动对应提交的检查、构建和发布；MUST NOT 依赖工作流令牌推送再次触发 `push` 工作流。
+系统 SHALL 提供 GitHub Actions 手动同步入口和可修改或关闭的定时配置，默认使用快照的 `account` 字段、默认每天一次。同步成功后 SHALL 将生成元数据提交到默认分支，并显式启动对应提交的检查、构建和发布；MUST NOT 依赖工作流令牌推送再次触发 `push` 工作流。
 
 #### Scenario: 手动同步后自动更新站点
 - **WHEN** 维护者通过 Actions 手动触发同步且完整同步成功

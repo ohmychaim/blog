@@ -17,7 +17,7 @@ npm run dev
 常用命令：
 
 ```sh
-npm run sync:stars     # 同步公开 Stars，默认账户 enjoychaim
+npm run sync:stars     # 同步 data/github-stars.json 中 account 指定的公开 Stars
 npm run sync:trends    # 用 ego-browser 整理上一个月的公开趋势候选
 npm run check:content  # 校验收藏、技能、趋势与 OPC 数据及中文整理
 npm run typecheck      # TypeScript 类型检查
@@ -26,7 +26,7 @@ npm run build          # 构建到 dist/
 npm run preview        # 本地预览构建结果
 ```
 
-可用 `STARS_ACCOUNT` 环境变量指定其他 GitHub 账户；本地同步可通过 `GH_TOKEN` 或 `GITHUB_TOKEN` 提供令牌，公开 API 也可在未设置令牌时使用。完整分页成功并校验后才替换快照；请求、限流或校验失败时保留旧快照和个人内容。构建产物无需提交。
+同步默认使用 `data/github-stars.json` 中的 `account`（当前为 `ohmychaim`）。GitHub 账号改名后，先将该字段更新为新用户名再同步。若设置了 `STARS_ACCOUNT`，它必须与快照账号一致，以免混入其他账号的收藏。本地同步可通过 `GH_TOKEN` 或 `GITHUB_TOKEN` 提供令牌，公开 API 也可在未设置令牌时使用。完整分页成功并校验后才替换快照；请求、限流或校验失败时保留旧快照和个人内容。构建产物无需提交。
 
 ## 维护数据与笔记
 

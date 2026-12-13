@@ -5,7 +5,7 @@
 ## Requirements
 ### Requirement: 完整获取指定账户的公开 Stars
 
-同步系统 SHALL 从配置账户的 GitHub Stars API 获取全部分页，默认账户为 `enjoychaim`，并保存稳定仓库 ID、所有者、名称、完整名称、链接、原始描述、语言、Star 数量、更新时间和收藏时间。原始描述与语言允许为空；仓库 ID MUST 唯一。
+同步系统 SHALL 从配置账户的 GitHub Stars API 获取全部分页，默认使用快照的 `account` 字段，并保存稳定仓库 ID、所有者、名称、完整名称、链接、原始描述、语言、Star 数量、更新时间和收藏时间。原始描述与语言允许为空；仓库 ID MUST 唯一。
 
 #### Scenario: 收藏超过一页
 - **WHEN** GitHub 返回包含下一页链接的响应

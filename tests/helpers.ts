@@ -17,7 +17,7 @@ export async function fixture(repositories: Repository[] = [repository()]) {
   const root = await mkdtemp(join(tmpdir(), 'stars-test-'));
   await mkdir(join(root, 'data'), { recursive: true });
   await mkdir(join(root, 'content/repositories'), { recursive: true });
-  const snapshot: Snapshot = { schemaVersion: 1, account: 'enjoychaim', lastSuccessfulSyncAt: timestamp, repositories };
+  const snapshot: Snapshot = { schemaVersion: 1, account: 'example-user', lastSuccessfulSyncAt: timestamp, repositories };
   await writeFile(join(root, 'data/github-stars.json'), JSON.stringify(snapshot));
   await writeFile(join(root, 'content/collections.json'), JSON.stringify([{ id: 'dev-tools', name: '开发工具', color: '#9aaf8c' }]));
   return { root, cleanup: () => rm(root, { recursive: true, force: true }) };

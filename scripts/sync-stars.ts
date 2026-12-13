@@ -40,9 +40,9 @@ async function* githubPages(account: string, token?: string): AsyncIterable<unkn
 
 export async function syncStars(options: SyncOptions = {}): Promise<Snapshot> {
   const root = options.root ?? process.cwd();
-  const account = options.account ?? process.env.STARS_ACCOUNT ?? 'enjoychaim';
-  const token = options.token ?? (process.env.GH_TOKEN || process.env.GITHUB_TOKEN);
   const old = await readSnapshot(root);
+  const account = options.account ?? process.env.STARS_ACCOUNT ?? old.account;
+  const token = options.token ?? (process.env.GH_TOKEN || process.env.GITHUB_TOKEN);
   if (old.account.toLowerCase() !== account.toLowerCase()) throw new Error(`data/github-stars.json: account ${old.account} does not match configured account ${account}`);
   const current = new Map<number, Repository>();
   let pageNumber = 0;

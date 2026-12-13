@@ -48,7 +48,7 @@ describe('collection content', () => {
   it('rejects duplicate repository and collection IDs', async () => {
     const root = await setup([repository(), repository()]);
     await expect(buildCollection(root)).rejects.toThrow(/github-stars\.json.*duplicate id/);
-    await writeFile(join(root, 'data/github-stars.json'), JSON.stringify({ schemaVersion: 1, account: 'enjoychaim', lastSuccessfulSyncAt: null, repositories: [] }));
+    await writeFile(join(root, 'data/github-stars.json'), JSON.stringify({ schemaVersion: 1, account: 'example-user', lastSuccessfulSyncAt: null, repositories: [] }));
     await writeFile(join(root, 'content/collections.json'), JSON.stringify([{ id: 'a', name: 'A', color: '#abcdef' }, { id: 'a', name: 'B', color: '#abcdef' }]));
     await expect(buildCollection(root)).rejects.toThrow(/collections\.json.*duplicate id/);
   });

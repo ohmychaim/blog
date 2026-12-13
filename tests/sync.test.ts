@@ -12,7 +12,7 @@ const now = () => new Date('2026-02-01T00:00:00Z');
 const snapshotPath = (root: string) => join(root, 'data/github-stars.json');
 
 describe('star synchronization', () => {
-  it('follows GitHub pagination links and requests starred timestamps', async () => {
+  it('uses the snapshot account, follows pagination links and requests starred timestamps', async () => {
     const root = await setup();
     const requests: { url: string; accept: string | null }[] = [];
     vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -20,12 +20,13 @@ describe('star synchronization', () => {
       requests.push({ url, accept: new Headers(init?.headers).get('accept') });
       const secondPage = new URL(url).searchParams.get('page') === '2';
       const headers = new Headers({ 'content-type': 'application/json' });
-      if (!secondPage) headers.set('link', '<https://api.github.com/users/enjoychaim/starred?per_page=100&page=2>; rel="next"');
+      if (!secondPage) headers.set('link', '<https://api.github.com/users/example-user/starred?per_page=100&page=2>; rel="next"');
       return new Response(JSON.stringify([apiRepository(secondPage ? 2 : 1)]), { status: 200, headers });
     });
     const result = await syncStars({ root, token: '', now });
     expect(result.repositories.map(repo => repo.id)).toEqual([1, 2]);
     expect(requests).toHaveLength(2);
+    expect(new URL(requests[0].url).pathname).toBe('/users/example-user/starred');
     expect(requests[0].accept).toContain('application/vnd.github.star+json');
   });
   it('merges all pages, deduplicates IDs and accepts empty optional fields', async () => {
