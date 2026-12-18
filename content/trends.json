@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-08",
+  "reviewedAt": "2026-12-18",
   "projects": {
     "1c7/chinese-independent-developer": {
       "summary": "中国独立开发者的项目清单，可以了解不同个人开发实践。",
@@ -23,6 +23,10 @@
     },
     "BaaRai/ARTEX": {
       "summary": "可自托管的自主渗透测试系统，面向有证据支持的安全发现。",
+      "category": "安全与隐私"
+    },
+    "BitterSecurity/Decepticon": {
+      "summary": "面向授权红队评估的智能体工具，开源发行版提供终端客户端和 Docker Compose 部署配置。",
       "category": "安全与隐私"
     },
     "BloopAI/vibe-kanban": {
@@ -133,6 +137,10 @@
       "summary": "离线拖放转换图片、文档等文件格式的工具。",
       "category": "效率工具"
     },
+    "Koimsurai/Arke": {
+      "summary": "用 Rust 编写的 Windows 文件管理器，采用 GPU 渲染界面，提供安装版和便携版。",
+      "category": "效率工具"
+    },
     "Leonxlnx/taste-skill": {
       "summary": "面向编程智能体的设计技能，包含视觉方向和参考图工作流。",
       "category": "设计体验"
@@ -220,6 +228,10 @@
     "Twigpine/openclaude": {
       "summary": "面向多种运行环境的智能体和编程助手；公开介绍的具体功能有限。",
       "category": "AI 与智能体"
+    },
+    "VUILabsAI/Luna-Translator": {
+      "summary": "把实时语音转成双语字幕和译文音频的同传工具，支持网页、手机和 macOS。",
+      "category": "效率工具"
     },
     "VectifyAI/PageIndex": {
       "summary": "以文档索引和推理支持检索增强生成的工具。",
@@ -469,6 +481,10 @@
       "summary": "为智能体编写的代码提供审查、质量检查等工作流。",
       "category": "开发工具"
     },
+    "gelenmedya/rustyfiles": {
+      "summary": "Windows 和 macOS 文件管理器，支持双栏浏览、空格键预览和像打开文件夹一样查看压缩包。",
+      "category": "效率工具"
+    },
     "google/artemis": {
       "summary": "将自然语言指令转化为 Android 操作的自动化工具。",
       "category": "AI 与智能体"
@@ -518,7 +534,7 @@
       "category": "设计体验"
     },
     "heygen-com/hyperframes": {
-      "summary": "结合 Claude 工作流编辑和创作视频的开源工具。",
+      "summary": "用 HTML 描述画面并渲染成视频的编辑器，支持导入素材，借助编程智能体调整字幕、转场和剪辑节奏。",
       "category": "影音创作"
     },
     "hindsightai/hindsight": {
@@ -578,7 +594,7 @@
       "category": "开发工具"
     },
     "larpcity/larp": {
-      "summary": "探索 Xbox Series 到 Windows D3D12 兼容的开源项目。",
+      "summary": "探索 Xbox Series 游戏在 Windows 上运行的兼容层。12 月 18 日查阅时 GitHub 原仓库返回 404，当前维护状态待核实。",
       "category": "游戏与娱乐"
     },
     "latent-spaces/brag": {
@@ -601,6 +617,10 @@
       "summary": "整理远程工作职位和相关资料的清单。",
       "category": "阅读学习"
     },
+    "magnitudedev/magnitude": {
+      "summary": "把模型分配到显存、内存和固态硬盘的本地推理引擎，面向显存不足以容纳整个模型的个人电脑。",
+      "category": "AI 与智能体"
+    },
     "margbug01/MyDouyin": {
       "summary": "面向 macOS 和 Windows 的原生短视频桌面客户端。",
       "category": "影音创作"
@@ -614,7 +634,7 @@
       "category": "设计体验"
     },
     "microsoft/FreeHand": {
-      "summary": "让模型通过 Bash 工具自主执行任务和管理上下文的智能体运行框架，提供终端、网页与桌面界面；命令使用本机权限。",
+      "summary": "让模型通过一个 Bash 工具执行任务、自主管理上下文的编程智能体框架。默认以当前用户权限运行命令，没有内置沙箱。",
       "category": "AI 与智能体"
     },
     "microsoft/markitdown": {
@@ -623,6 +643,10 @@
     },
     "milind-soni/OpenMausBot": {
       "summary": "带有可供机器人使用的虚拟机的开源助手项目。",
+      "category": "AI 与智能体"
+    },
+    "mksglu/context-mode": {
+      "summary": "为编程智能体在本地保存和索引工具输出，按需检索相关片段，减少长日志占用的上下文。",
       "category": "AI 与智能体"
     },
     "moeru-ai/airi": {
@@ -733,6 +757,10 @@
       "summary": "围绕 AI 工程实践组织的开源学习资料。",
       "category": "阅读学习"
     },
+    "rokartur/rscode": {
+      "summary": "用 Rust 重写的跨平台代码编辑器，尝试兼容 VS Code 的设置、快捷键和扩展，部分功能仍有差距。",
+      "category": "开发工具"
+    },
     "rtk-ai/rtk": {
       "summary": "通过命令行代理精简开发命令输出，减少模型上下文消耗。",
       "category": "开发工具"
@@ -773,12 +801,16 @@
       "summary": "面向轻量部署和日常自动化的个人智能体。",
       "category": "AI 与智能体"
     },
+    "skuza-oss/vodka": {
+      "summary": "从 larp 分支发展而来的 Windows 版 Xbox Series 兼容层和启动器，需用户自行提供游戏副本。",
+      "category": "游戏与娱乐"
+    },
     "snarktank/ralph": {
       "summary": "反复执行任务直到完成需求条目的自主智能体循环。",
       "category": "AI 与智能体"
     },
     "stablyai/orca": {
-      "summary": "使用已有订阅组织和运行多个编程智能体的工具。",
+      "summary": "在本机或远程环境中管理多个编程智能体，可从 Slack、Linear 或 GitHub 分派任务并查看代码变更。",
       "category": "AI 与智能体"
     },
     "storytold/artcraft": {
@@ -801,6 +833,10 @@
       "summary": "面向生成式界面的开放标准项目。",
       "category": "设计体验"
     },
+    "tiann/iDroid": {
+      "summary": "在 ARM64 安卓设备的普通应用中运行 iOS 的实验项目，无需刷机或获取 root 权限，功能兼容性仍在完善。",
+      "category": "开发工具"
+    },
     "tinyhumansai/openhuman": {
       "summary": "面向大规模运行智能体的开源工作框架。",
       "category": "AI 与智能体"
@@ -816,6 +852,10 @@
     "tw93/Pake": {
       "summary": "通过命令将网站打包成跨平台轻量桌面应用。",
       "category": "效率工具"
+    },
+    "twobirdsfly/Hentai-Park": {
+      "summary": "跨平台成人内容聚合客户端，提供多来源搜索、阅读播放、订阅和离线管理。",
+      "category": "影音创作"
     },
     "ultraworkers/claw-code": {
       "summary": "使用 Rust 构建、由智能体参与管理的博物馆展览项目。",
@@ -853,12 +893,16 @@
       "summary": "使用自主智能体执行复杂渗透测试任务的系统。",
       "category": "安全与隐私"
     },
+    "walidboulanouar/freefall": {
+      "summary": "结合语音指令和屏幕内容操作桌面的智能体，可接入本地或云端模型。Windows 和 Linux 版本仍处于预览阶段。",
+      "category": "AI 与智能体"
+    },
     "warpdotdev/warp": {
       "summary": "以终端为基础、集成智能体能力的开发环境。",
       "category": "开发工具"
     },
     "wrong-nebula/sculta": {
-      "summary": "面向智能体的 Rust 三维 B-rep 建模引擎。",
+      "summary": "面向智能体的 Rust 三维建模引擎，可通过命令行、WebAssembly 或 MCP 创建几何体、执行布尔运算并生成预览。",
       "category": "设计体验"
     },
     "x1xhlol/system-prompts-and-models-of-ai-tools": {
@@ -1075,19 +1119,23 @@
       ]
     },
     "2026-12": {
-      "overview": "截至观察日，候选涵盖三维建模、工作目录规划与智能体协作；本月数据尚未覆盖整月。",
+      "overview": "截至 12 月 18 日，25 个候选中有 18 个首次进入本观察集。Orca 以约 4.47 万颗月新增 Star 居首，Sculta 和 dsh-Go 紧随其后。除了多智能体协作，如何在个人电脑上运行模型、在长任务中保留关键信息也值得关注。本月仍在进行中。",
       "highlights": [
         {
-          "repository": "wrong-nebula/sculta",
-          "reason": "面向智能体的 B-rep 建模引擎适合探索程序化三维建模。"
-        },
-        {
-          "repository": "RinDig/icm-architect",
-          "reason": "把问题组织为工作目录，适合需要持久保存任务结构的智能体。"
-        },
-        {
           "repository": "stablyai/orca",
-          "reason": "可利用已有订阅管理多个编程智能体，适合比较协作工作流。"
+          "reason": "同一项目有多个任务并行时，可以从工单分派工作，再集中审阅各智能体提交的变更。适合比较不同任务的隔离和交接方式。"
+        },
+        {
+          "repository": "microsoft/FreeHand",
+          "reason": "只给模型一个 Bash 工具，让它自己决定保留哪些上下文。可在隔离环境中用同一组失败测试，比较不同模型的修复结果、耗时和费用。"
+        },
+        {
+          "repository": "magnitudedev/magnitude",
+          "reason": "显存放不下目标模型时，可以观察分配到内存和固态硬盘后，首字延迟与生成速度是否仍满足交互需求。"
+        },
+        {
+          "repository": "wrong-nebula/sculta",
+          "reason": "需要反复修改几何尺寸时，可让智能体生成建模指令，再用预览图核对孔位、边缘和布尔运算的结果。"
         }
       ]
     }

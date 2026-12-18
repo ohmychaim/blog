@@ -1741,158 +1741,158 @@
     },
     {
       "month": "2026-12",
-      "through": "2026-12-08",
-      "observedAt": "2026-12-08T03:17:33.614Z",
+      "through": "2026-12-18",
+      "observedAt": "2026-12-18T01:40:39.075Z",
       "sourceUrl": "https://trendshift.io/monthly/2026/12",
       "entries": [
         {
-          "repository": "wrong-nebula/sculta",
-          "sourceUrl": "https://trendshift.io/repositories/394093",
-          "starsGained": 12100,
-          "approximate": true
-        },
-        {
-          "repository": "RinDig/icm-architect",
-          "sourceUrl": "https://trendshift.io/repositories/87490",
-          "starsGained": 6500,
-          "approximate": true
-        },
-        {
-          "repository": "nvdriver/nvdriver",
-          "sourceUrl": "https://trendshift.io/repositories/382827",
-          "starsGained": 6000,
-          "approximate": true
-        },
-        {
           "repository": "stablyai/orca",
           "sourceUrl": "https://trendshift.io/repositories/26256",
-          "starsGained": 16400,
+          "starsGained": 44700,
           "approximate": true
         },
         {
-          "repository": "larpcity/larp",
-          "sourceUrl": "https://trendshift.io/repositories/398496",
-          "starsGained": 9400,
-          "approximate": true
-        },
-        {
-          "repository": "thesysdev/openui",
-          "sourceUrl": "https://trendshift.io/repositories/22357",
-          "starsGained": 5000,
-          "approximate": true
-        },
-        {
-          "repository": "microsoft/FreeHand",
-          "sourceUrl": "https://trendshift.io/repositories/392718",
-          "starsGained": 6100,
-          "approximate": true
-        },
-        {
-          "repository": "VoltAgent/awesome-design-md",
-          "sourceUrl": "https://trendshift.io/repositories/25016",
-          "starsGained": 6900,
-          "approximate": true
-        },
-        {
-          "repository": "mxhm11cr/WSM",
-          "sourceUrl": "https://trendshift.io/repositories/392740",
-          "starsGained": 5100,
-          "approximate": true
-        },
-        {
-          "repository": "dmtrKovalenko/fframes",
-          "sourceUrl": "https://trendshift.io/repositories/266160",
-          "starsGained": 3200,
+          "repository": "wrong-nebula/sculta",
+          "sourceUrl": "https://trendshift.io/repositories/394093",
+          "starsGained": 30500,
           "approximate": true
         },
         {
           "repository": "Ray-lea/Argus",
           "sourceUrl": "https://trendshift.io/repositories/310031",
-          "starsGained": 4900,
+          "starsGained": 21100,
           "approximate": true
         },
         {
-          "repository": "MisaZhu/ewokos",
-          "sourceUrl": "https://trendshift.io/repositories/115694",
-          "starsGained": 3800,
+          "repository": "twobirdsfly/Hentai-Park",
+          "sourceUrl": "https://trendshift.io/repositories/358739",
+          "starsGained": 17300,
           "approximate": true
         },
         {
-          "repository": "baidu/Unlimited-SVG",
-          "sourceUrl": "https://trendshift.io/repositories/390540",
-          "starsGained": 3900,
+          "repository": "walidboulanouar/freefall",
+          "sourceUrl": "https://trendshift.io/repositories/415914",
+          "starsGained": 26000,
+          "approximate": true
+        },
+        {
+          "repository": "Koimsurai/Arke",
+          "sourceUrl": "https://trendshift.io/repositories/358399",
+          "starsGained": 14800,
+          "approximate": true
+        },
+        {
+          "repository": "magnitudedev/magnitude",
+          "sourceUrl": "https://trendshift.io/repositories/79752",
+          "starsGained": 12500,
+          "approximate": true
+        },
+        {
+          "repository": "BitterSecurity/Decepticon",
+          "sourceUrl": "https://trendshift.io/repositories/15987",
+          "starsGained": 12200,
+          "approximate": true
+        },
+        {
+          "repository": "gelenmedya/rustyfiles",
+          "sourceUrl": "https://trendshift.io/repositories/346358",
+          "starsGained": 12100,
+          "approximate": true
+        },
+        {
+          "repository": "ccch1mneyyy/dsh-Go",
+          "sourceUrl": "https://trendshift.io/repositories/319451",
+          "starsGained": 26400,
+          "approximate": true
+        },
+        {
+          "repository": "rokartur/rscode",
+          "sourceUrl": "https://trendshift.io/repositories/392906",
+          "starsGained": 12100,
+          "approximate": true
+        },
+        {
+          "repository": "larpcity/larp",
+          "sourceUrl": "https://trendshift.io/repositories/398496",
+          "starsGained": 17000,
+          "approximate": true
+        },
+        {
+          "repository": "RinDig/icm-architect",
+          "sourceUrl": "https://trendshift.io/repositories/87490",
+          "starsGained": 10800,
+          "approximate": true
+        },
+        {
+          "repository": "VoltAgent/awesome-design-md",
+          "sourceUrl": "https://trendshift.io/repositories/25016",
+          "starsGained": 12000,
+          "approximate": true
+        },
+        {
+          "repository": "tiann/iDroid",
+          "sourceUrl": "https://trendshift.io/repositories/405157",
+          "starsGained": 15000,
+          "approximate": true
+        },
+        {
+          "repository": "microsoft/FreeHand",
+          "sourceUrl": "https://trendshift.io/repositories/392718",
+          "starsGained": 13000,
           "approximate": true
         },
         {
           "repository": "Niko1221/Strata",
           "sourceUrl": "https://trendshift.io/repositories/259708",
-          "starsGained": 6900,
+          "starsGained": 15900,
           "approximate": true
         },
         {
-          "repository": "lukasz-madon/awesome-remote-job",
-          "sourceUrl": "https://trendshift.io/repositories/11914",
-          "starsGained": 3000,
+          "repository": "thesysdev/openui",
+          "sourceUrl": "https://trendshift.io/repositories/22357",
+          "starsGained": 8700,
           "approximate": true
         },
         {
-          "repository": "margbug01/MyDouyin",
-          "sourceUrl": "https://trendshift.io/repositories/381502",
-          "starsGained": 2600,
+          "repository": "skuza-oss/vodka",
+          "sourceUrl": "https://trendshift.io/repositories/405394",
+          "starsGained": 13100,
           "approximate": true
         },
         {
           "repository": "BaaRai/ARTEX",
           "sourceUrl": "https://trendshift.io/repositories/316805",
-          "starsGained": 7300,
+          "starsGained": 18200,
           "approximate": true
         },
         {
-          "repository": "laravel/rust",
-          "sourceUrl": "https://trendshift.io/repositories/392251",
-          "starsGained": 2500,
+          "repository": "heygen-com/hyperframes",
+          "sourceUrl": "https://trendshift.io/repositories/26131",
+          "starsGained": 16300,
           "approximate": true
         },
         {
-          "repository": "morluto/rea",
-          "sourceUrl": "https://trendshift.io/repositories/82054",
-          "starsGained": 7900,
+          "repository": "nvdriver/nvdriver",
+          "sourceUrl": "https://trendshift.io/repositories/382827",
+          "starsGained": 7700,
           "approximate": true
         },
         {
-          "repository": "Infisical/infisical",
-          "sourceUrl": "https://trendshift.io/repositories/4044",
-          "starsGained": 2200,
+          "repository": "mksglu/context-mode",
+          "sourceUrl": "https://trendshift.io/repositories/24012",
+          "starsGained": 7500,
+          "approximate": true
+        },
+        {
+          "repository": "VUILabsAI/Luna-Translator",
+          "sourceUrl": "https://trendshift.io/repositories/379533",
+          "starsGained": 7600,
           "approximate": true
         },
         {
           "repository": "pingdotgg/t3code",
           "sourceUrl": "https://trendshift.io/repositories/22711",
-          "starsGained": 7500,
-          "approximate": true
-        },
-        {
-          "repository": "ibelick/skills",
-          "sourceUrl": "https://trendshift.io/repositories/394512",
-          "starsGained": 2400,
-          "approximate": true
-        },
-        {
-          "repository": "dickwu/apple-design-skill",
-          "sourceUrl": "https://trendshift.io/repositories/226806",
-          "starsGained": 3000,
-          "approximate": true
-        },
-        {
-          "repository": "bilalgursen/liquid-glass",
-          "sourceUrl": "https://trendshift.io/repositories/373023",
-          "starsGained": 2200,
-          "approximate": true
-        },
-        {
-          "repository": "openai/mcpfs",
-          "sourceUrl": "https://trendshift.io/repositories/392590",
-          "starsGained": 3000,
+          "starsGained": 19000,
           "approximate": true
         }
       ]
